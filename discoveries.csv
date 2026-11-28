@@ -891,3 +891,38 @@ run_date,family,config,gross_sharpe,net_sharpe,oos_net_sharpe,walk_forward,famil
 2026-11-21,Price-action confluence (fade + trend agreement),confluence-fade q0.1 H21,-1.16,-1.24,-1.34,0/5,,,,
 2026-11-21,Price-action confluence (fade + trend agreement),confluence-fade q0.2 H10,-1.22,-1.33,-1.4,0/5,,,,
 2026-11-21,Price-action confluence (fade + trend agreement),confluence-fade q0.2 H21,-1.39,-1.45,-1.4,0/5,,,,
+2026-11-28,Overnight vs intraday,basket overnight,1.46,-0.46,-0.08,1/5,0.0,0.02,1.18,structural-but-uncostable
+2026-11-28,Overnight vs intraday,basket intraday,0.37,-1.15,-1.12,0/5,,,,
+2026-11-28,Overnight vs intraday,SPY overnight,0.92,-1.45,-1.57,0/5,,,,
+2026-11-28,Overnight vs intraday,SPY intraday,0.41,-1.58,-1.46,0/5,,,,
+2026-11-28,Overnight vs intraday,basket overnight-minus-intraday,0.62,-1.78,-1.15,0/5,,,,
+2026-11-28,Overnight vs intraday,SPY overnight-minus-intraday,0.27,-2.8,-2.63,0/5,,,,
+2026-11-28,Options-expiry flow,post-opex-week,0.69,0.57,0.63,5/5,0.89,0.72,1.18,real-but-loses-to-buy&hold
+2026-11-28,Options-expiry flow,pre-opex-week,0.6,0.5,0.91,5/5,,,,
+2026-11-28,Options-expiry flow,opex-week,0.51,0.39,0.02,4/5,,,,
+2026-11-28,Options-expiry flow,post-quadwitch-week,0.07,0.01,-0.29,2/5,,,,
+2026-11-28,Turn-of-month flow,turn-of-month t5,1.1,1.02,0.9,5/5,1.0,0.07,1.18,real-but-loses-to-buy&hold
+2026-11-28,Turn-of-month flow,turn-of-month t3,0.76,0.65,0.49,4/5,,,,
+2026-11-28,Turn-of-month flow,turn-of-month t1,0.63,0.44,0.77,4/5,,,,
+2026-11-28,Volume/liquidity microstructure,illiquidity-premium q0.2,0.69,0.67,0.92,5/5,0.02,0.11,1.18,real-but-loses-to-buy&hold
+2026-11-28,Volume/liquidity microstructure,illiquidity-premium q0.1,0.44,0.42,0.97,3/5,,,,
+2026-11-28,Volume/liquidity microstructure,high-volume-premium q0.1 H21,0.51,0.41,0.83,3/5,,,,
+2026-11-28,Volume/liquidity microstructure,high-volume-premium q0.1 H5,0.63,0.26,0.71,2/5,,,,
+2026-11-28,Volume/liquidity microstructure,high-volume-premium q0.2 H21,0.38,0.25,0.49,3/5,,,,
+2026-11-28,Volume/liquidity microstructure,high-volume-premium q0.2 H5,0.54,0.05,0.3,2/5,,,,
+2026-11-28,Volume/liquidity microstructure,volume-shock-reversal q0.1 H5,-0.64,-0.86,-1.2,0/5,,,,
+2026-11-28,Volume/liquidity microstructure,volume-shock-reversal q0.2 H5,-0.86,-1.01,-1.07,0/5,,,,
+2026-11-28,Volume/liquidity microstructure,volume-shock-reversal q0.1 H3,-0.74,-1.12,-0.59,1/5,,,,
+2026-11-28,Volume/liquidity microstructure,volume-shock-reversal q0.2 H3,-1.04,-1.29,-0.9,0/5,,,,
+2026-11-28,Price-action value-area fade,value-area-fade q0.1 H10,0.12,0.01,-0.39,4/5,0.3,0.49,1.18,real-but-loses-to-buy&hold
+2026-11-28,Price-action value-area fade,value-area-fade q0.1 H5,0.15,-0.01,-0.31,3/5,,,,
+2026-11-28,Price-action value-area fade,value-area-fade q0.2 H21,0.02,-0.06,-0.15,3/5,,,,
+2026-11-28,Price-action value-area fade,value-area-fade q0.2 H5,0.05,-0.14,-0.37,4/5,,,,
+2026-11-28,Price-action value-area fade,value-area-fade q0.2 H10,-0.02,-0.15,-0.52,3/5,,,,
+2026-11-28,Price-action value-area fade,value-area-fade q0.1 H21,-0.22,-0.29,-0.31,1/5,,,,
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.1 H21,-0.04,-0.12,0.19,3/5,0.02,0.04,1.18,dead
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.1 H10,-0.25,-0.42,-0.24,1/5,,,,
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.2 H21,-0.67,-0.72,-0.44,0/5,,,,
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.1 H5,-0.39,-0.73,-0.52,1/5,,,,
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.2 H10,-0.67,-0.78,-0.65,0/5,,,,
+2026-11-28,Price-action confluence (fade + trend agreement),confluence-fade q0.2 H5,-0.83,-1.05,-0.99,0/5,,,,
