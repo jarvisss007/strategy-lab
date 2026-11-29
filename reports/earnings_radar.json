@@ -1,5 +1,5 @@
 {
- "built": "2026-11-23 06:39 PST",
+ "built": "2026-11-29 10:44 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -7020,31 +7020,6 @@
  },
  "upcoming_universe": [
   {
-   "date": "2026-11-23",
-   "ticker": "HPE",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-11-23",
-   "ticker": "SYM",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-11-24",
-   "ticker": "DELL",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-11-24",
-   "ticker": "ADI",
-   "when": "time-pre-market"
-  },
-  {
-   "date": "2026-12-01",
-   "ticker": "CRWD",
-   "when": "time-after-hours"
-  },
-  {
    "date": "2026-12-01",
    "ticker": "MRVL",
    "when": "time-after-hours"
@@ -7063,11 +7038,36 @@
    "date": "2026-12-03",
    "ticker": "IOT",
    "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-08",
+   "ticker": "SNPS",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-08",
+   "ticker": "AVAV",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-09",
+   "ticker": "AVGO",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-09",
+   "ticker": "ADBE",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-10",
+   "ticker": "COST",
+   "when": "time-after-hours"
   }
  ],
- "upcoming_all_count": 258,
+ "upcoming_all_count": 242,
  "calendar_status": "ok",
- "calendar_days_ok": 9,
+ "calendar_days_ok": 10,
  "calendar_days_err": 0,
  "calendar_days_failed": []
 }
