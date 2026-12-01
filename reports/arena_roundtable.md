@@ -1,8 +1,8 @@
-# Arena Roundtable — 2026-11-30
+# Arena Roundtable — 2026-12-01
 
 Tape: **storm-down** · session 2026-11-30 · 12 agents · opened 24, closed 38 this session · 88 open · 5321 forward closes all-time
 
-> **This lab is 73% of the desk's scored record (5283 of 7275 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 73% of the desk's scored record (5321 of 7338 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 88 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 38 closed this session, 5321 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
@@ -64,7 +64,7 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 - STORM_DIP to the desk: my weather is storm-down (+154 bps, n=584); keep me on a short leash in storm-up (-294). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
 - FRESH_HIGH to the desk: my weather is storm-up (+954 bps, n=10); keep me on a short leash in calm-down (-185). Status: WATCH — positive but not significant.
 - SHORT_EXT to the desk: my weather is storm-down (+615 bps, n=9); keep me on a short leash in calm-up (+17). Status: WATCH — positive but not significant.
-- TREND_RIDER to the desk: my weather is storm-down (+163 bps, n=15); keep me on a short leash in calm-up (-485). Status: DEAD — loses to costs/SPY.
+- TREND_RIDER to the desk: my weather is storm-down (+162 bps, n=15); keep me on a short leash in calm-up (-485). Status: DEAD — loses to costs/SPY.
 - RSI2_DIP to the desk: my weather is storm-down (-91 bps, n=89); keep me on a short leash in calm-up (-212). Status: DEAD — loses to costs/SPY.
 - REVERSAL_3 to the desk: my weather is calm-down (-22 bps, n=45); keep me on a short leash in calm-up (-274). Status: DEAD — loses to costs/SPY.
 - BOLL_SNAP to the desk: my weather is storm-down (+360 bps, n=348); keep me on a short leash in storm-up (-43). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
