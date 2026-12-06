@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30 06:10 PST",
+ "built": "2026-12-06 10:44 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -7020,26 +7020,6 @@
  },
  "upcoming_universe": [
   {
-   "date": "2026-12-01",
-   "ticker": "MRVL",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-01",
-   "ticker": "OKTA",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-01",
-   "ticker": "CPRT",
-   "when": "time-pre-market"
-  },
-  {
-   "date": "2026-12-03",
-   "ticker": "IOT",
-   "when": "time-after-hours"
-  },
-  {
    "date": "2026-12-08",
    "ticker": "SNPS",
    "when": "time-after-hours"
@@ -7063,9 +7043,29 @@
    "date": "2026-12-10",
    "ticker": "COST",
    "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "ORCL",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-17",
+   "ticker": "MU",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-17",
+   "ticker": "NKE",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-17",
+   "ticker": "HEI",
+   "when": "time-not-supplied"
   }
  ],
- "upcoming_all_count": 258,
+ "upcoming_all_count": 196,
  "calendar_status": "ok",
  "calendar_days_ok": 10,
  "calendar_days_err": 0,
