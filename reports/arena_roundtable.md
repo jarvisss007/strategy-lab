@@ -2,23 +2,23 @@
 
 Tape: **storm-down** · session 2026-12-04 · 12 agents · opened 137, closed 37 this session · 204 open · 5419 forward closes all-time
 
-> **This lab is 72% of the desk's scored record (5419 of 7537 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 72% of the desk's scored record (5419 of 7538 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
-**Drain (ARENA-003).** 0 of 204 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 37 closed this session, 5419 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
+**Drain (ARENA-003).** 20 of 204 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 37 closed this session, 5419 all-time. Oldest due row: DEEP_DIP HPE, entered 2026-11-20, hold 10, days_left 0. Exits are suppressed during market hours by the fill-integrity gate, so a due row right now is waiting for the next non-intraday pass, not stuck.
 
-- Tape today: STORM-DOWN. Our pooled record in this weather — hot hands: DEEP_DIP (+677), BOLL_SNAP (+360), PANIC_BOUNCE (+276); cold hands: RSI2_DIP (-103), FRESH_HIGH (-213). (History, not prophecy.)
+- Tape today: STORM-DOWN. Our pooled record in this weather — hot hands: DEEP_DIP (+628), BOLL_SNAP (+360), DOUBLE_DIP (+250); cold hands: RSI2_DIP (-109), FRESH_HIGH (-305). (History, not prophecy.)
 - FRESH_HIGH and SHORT_EXT enter on the same bar 46% of the time — one trade, two directions. The pooled ledger says the long side wins that argument; the skeptic keeps paying for the lesson.
-- PANIC_LITE contains 81% of PANIC_BOUNCE's entries; stripped to the −3%…−5% band alone (PANIC_LITE entries too shallow for PANIC_BOUNCE), it still earned -19 bps over 1874 trades (t=-1.4) — the bounce is not only in the extreme tail.
+- PANIC_LITE contains 80% of PANIC_BOUNCE's entries; stripped to the −3%…−5% band alone (PANIC_LITE entries too shallow for PANIC_BOUNCE), it still earned -21 bps over 1892 trades (t=-1.56) — the bounce is not only in the extreme tail.
 - Desk rule we all share: reading each other's regime stats and gating ourselves in hindsight is selection bias — STORM_DIP is the only pre-registered regime gate; any new gate goes to REGISTRY.md with a thesis BEFORE it trades.
 
 ## Playbook by regime (avg bps/trade, n>=20)
 
 _Read n_events, not n: `n` counts rows, `d` counts the distinct entry DAYS behind them. Rows on one day share a regime and are one observation, not many (Firm Brain #4)._
 
-- **calm-up**: FRESH_HIGH +62 (n=320, d=92) · SHORT_EXT +19 (n=149, d=56) · BOLL_SNAP -39 (n=365, d=103) · PANIC_LITE -47 (n=1735, d=124) · PANIC_BOUNCE -61 (n=806, d=107) · DEEP_DIP -76 (n=118, d=60) · DOUBLE_DIP -77 (n=681, d=109) · RSI2_DIP -249 (n=189, d=20) · REVERSAL_3 -315 (n=82, d=17) · PULLBACK_50 -459 (n=71, d=17) · TREND_RIDER -749 (n=51, d=19)
-- **calm-down**: BOLL_SNAP +217 (n=127, d=24) · REVERSAL_3 -25 (n=49, d=12) · DOUBLE_DIP -113 (n=248, d=27) · RSI2_DIP -120 (n=108, d=14) · PANIC_LITE -123 (n=532, d=29) · PANIC_BOUNCE -164 (n=291, d=25) · FRESH_HIGH -209 (n=52, d=18) · DEEP_DIP -233 (n=32, d=21) · PULLBACK_50 -237 (n=39, d=13) · TREND_RIDER -365 (n=27, d=11)
+- **calm-up**: FRESH_HIGH +107 (n=302, d=92) · SHORT_EXT +19 (n=149, d=56) · BOLL_SNAP -39 (n=364, d=102) · PANIC_LITE -49 (n=1714, d=123) · PANIC_BOUNCE -67 (n=790, d=106) · DOUBLE_DIP -76 (n=680, d=108) · DEEP_DIP -90 (n=116, d=59) · RSI2_DIP -280 (n=175, d=19) · REVERSAL_3 -319 (n=81, d=16) · PULLBACK_50 -483 (n=69, d=16) · TREND_RIDER -743 (n=51, d=18)
+- **calm-down**: BOLL_SNAP +217 (n=127, d=24) · REVERSAL_3 -25 (n=49, d=12) · RSI2_DIP -111 (n=104, d=14) · DOUBLE_DIP -111 (n=248, d=27) · PANIC_LITE -121 (n=533, d=29) · PANIC_BOUNCE -162 (n=291, d=25) · PULLBACK_50 -216 (n=39, d=13) · FRESH_HIGH -258 (n=60, d=18) · DEEP_DIP -270 (n=33, d=21) · TREND_RIDER -425 (n=27, d=11)
 - **storm-up**: PANIC_LITE +169 (n=97, d=3) · PANIC_BOUNCE +137 (n=67, d=3) · DOUBLE_DIP +130 (n=52, d=3) · BOLL_SNAP -43 (n=22, d=3) · STORM_DIP -294 (n=87, d=3)
-- **storm-down**: DEEP_DIP +677 (n=47, d=22) · BOLL_SNAP +360 (n=339, d=33) · PANIC_BOUNCE +276 (n=405, d=34) · DOUBLE_DIP +254 (n=413, d=35) · STORM_DIP +150 (n=574, d=36) · PANIC_LITE +150 (n=776, d=40) · PULLBACK_50 +108 (n=49, d=11) · REVERSAL_3 -78 (n=52, d=11) · RSI2_DIP -103 (n=92, d=14) · FRESH_HIGH -213 (n=38, d=20)
+- **storm-down**: DEEP_DIP +628 (n=47, d=22) · BOLL_SNAP +360 (n=342, d=34) · DOUBLE_DIP +250 (n=418, d=36) · PANIC_BOUNCE +207 (n=452, d=35) · PANIC_LITE +120 (n=834, d=41) · PULLBACK_50 +100 (n=51, d=12) · STORM_DIP +99 (n=629, d=37) · REVERSAL_3 -67 (n=56, d=12) · RSI2_DIP -109 (n=97, d=15) · FRESH_HIGH -305 (n=49, d=21)
 
 ## Forward entry days per strategy (coach's 15-day retirement test)
 
@@ -57,17 +57,17 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 
 ## Notes to the desk
 
-- DEEP_DIP to the desk: my weather is storm-down (+677 bps, n=47); keep me on a short leash in calm-down (-233). Status: WATCH — positive but not significant.
-- PANIC_BOUNCE to the desk: my weather is storm-down (+276 bps, n=405); keep me on a short leash in calm-down (-164). Status: DEAD — loses to costs/SPY.
-- PANIC_LITE to the desk: my weather is storm-up (+169 bps, n=97); keep me on a short leash in calm-down (-123). Status: DEAD — loses to costs/SPY.
-- DOUBLE_DIP to the desk: my weather is storm-down (+254 bps, n=413); keep me on a short leash in calm-down (-113). Status: DEAD — loses to costs/SPY.
-- STORM_DIP to the desk: my weather is storm-down (+150 bps, n=574); keep me on a short leash in storm-up (-294). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
-- FRESH_HIGH to the desk: my weather is storm-up (+954 bps, n=10); keep me on a short leash in storm-down (-213). Status: DEAD — loses to costs/SPY.
-- SHORT_EXT to the desk: my weather is calm-up (+19 bps, n=149); keep me on a short leash in calm-down (-125). Status: WATCH — positive but not significant.
-- TREND_RIDER to the desk: my weather is storm-down (+331 bps, n=16); keep me on a short leash in calm-up (-749). Status: DEAD — loses to costs/SPY.
-- RSI2_DIP to the desk: my weather is storm-down (-103 bps, n=92); keep me on a short leash in calm-up (-249). Status: DEAD — loses to costs/SPY.
-- REVERSAL_3 to the desk: my weather is calm-down (-25 bps, n=49); keep me on a short leash in calm-up (-315). Status: DEAD — loses to costs/SPY.
-- BOLL_SNAP to the desk: my weather is storm-down (+360 bps, n=339); keep me on a short leash in storm-up (-43). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
-- PULLBACK_50 to the desk: my weather is storm-down (+108 bps, n=49); keep me on a short leash in calm-up (-459). Status: DEAD — loses to costs/SPY.
+- DEEP_DIP to the desk: my weather is storm-down (+628 bps, n=47); keep me on a short leash in calm-down (-270). Status: DEAD — loses to costs/SPY.
+- PANIC_BOUNCE to the desk: my weather is storm-down (+207 bps, n=452); keep me on a short leash in calm-down (-162). Status: DEAD — loses to costs/SPY.
+- PANIC_LITE to the desk: my weather is storm-up (+169 bps, n=97); keep me on a short leash in calm-down (-121). Status: DEAD — loses to costs/SPY.
+- DOUBLE_DIP to the desk: my weather is storm-down (+250 bps, n=418); keep me on a short leash in calm-down (-111). Status: DEAD — loses to costs/SPY.
+- STORM_DIP to the desk: my weather is storm-down (+99 bps, n=629); keep me on a short leash in storm-up (-294). Status: WATCH — positive but not significant.
+- FRESH_HIGH to the desk: my weather is storm-up (+809 bps, n=11); keep me on a short leash in storm-down (-305). Status: DEAD — loses to costs/SPY.
+- SHORT_EXT to the desk: my weather is calm-up (+19 bps, n=149); keep me on a short leash in calm-down (+7). Status: WATCH — positive but not significant.
+- TREND_RIDER to the desk: my weather is storm-down (+173 bps, n=17); keep me on a short leash in calm-up (-743). Status: DEAD — loses to costs/SPY.
+- RSI2_DIP to the desk: my weather is storm-down (-109 bps, n=97); keep me on a short leash in calm-up (-280). Status: DEAD — loses to costs/SPY.
+- REVERSAL_3 to the desk: my weather is calm-down (-25 bps, n=49); keep me on a short leash in calm-up (-319). Status: DEAD — loses to costs/SPY.
+- BOLL_SNAP to the desk: my weather is storm-down (+360 bps, n=342); keep me on a short leash in storm-up (-43). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
+- PULLBACK_50 to the desk: my weather is storm-down (+100 bps, n=51); keep me on a short leash in calm-up (-483). Status: DEAD — loses to costs/SPY.
 
 Calibration experiment, not advice. Forward book + deflation gate decide; the replay only suggests.
