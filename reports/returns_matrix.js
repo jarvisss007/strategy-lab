@@ -1401,7 +1401,7 @@ window.RETURNS_DATA = {
    "horizon": 1,
    "n": 467816,
    "corr": -0.0153,
-   "pvalue": 1.5867810148595102e-25,
+   "pvalue": 1.5869647194675582e-25,
    "sign_hit": 48.4,
    "kind": "reversal"
   },
@@ -1409,7 +1409,7 @@ window.RETURNS_DATA = {
    "horizon": 2,
    "n": 233816,
    "corr": -0.001,
-   "pvalue": 0.639966721837371,
+   "pvalue": 0.6399689916481317,
    "sign_hit": 49.8,
    "kind": "reversal"
   },
@@ -1417,7 +1417,7 @@ window.RETURNS_DATA = {
    "horizon": 5,
    "n": 93342,
    "corr": -0.0245,
-   "pvalue": 6.911052840453465e-14,
+   "pvalue": 6.911000543179492e-14,
    "sign_hit": 49.5,
    "kind": "reversal"
   },
@@ -1425,15 +1425,15 @@ window.RETURNS_DATA = {
    "horizon": 10,
    "n": 46580,
    "corr": 0.0399,
-   "pvalue": 6.395545028203208e-18,
-   "sign_hit": 50.1,
+   "pvalue": 6.39533774689203e-18,
+   "sign_hit": 50.2,
    "kind": "momentum"
   },
   {
    "horizon": 21,
    "n": 22030,
    "corr": -0.0042,
-   "pvalue": 0.5317851118864871,
+   "pvalue": 0.5317864013896376,
    "sign_hit": 50.0,
    "kind": "reversal"
   },
@@ -1441,7 +1441,7 @@ window.RETURNS_DATA = {
    "horizon": 63,
    "n": 7155,
    "corr": 0.002,
-   "pvalue": 0.8630198558489643,
+   "pvalue": 0.8630199852880321,
    "sign_hit": 53.6,
    "kind": "momentum"
   }
