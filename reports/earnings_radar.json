@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07 00:32 PST",
+ "built": "2026-12-07 01:19 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -861,7 +861,7 @@
     "same_day_oc": 1.68,
     "oc_hit": 80.0,
     "drift_5d": -3.0,
-    "drift_21d": -7.57
+    "drift_21d": -7.58
    },
    "down": {
     "n": 24,
