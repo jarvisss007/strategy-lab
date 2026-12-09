@@ -381,4 +381,6 @@ Not retired on 2026-12-08 because none has 60 entry days yet: DEEP_DIP (53), FRE
 STORM_DIP (9). The same rule judges each when it gets there; arena.py adds it to reports/arena_retired.json on that run.
 The list is append-only: a family comes back only by a ruling. Arena-wide on the same day: -62.6 bps per entry day vs
 SPY over 94 entry days (t -1.96). This covers the US forward book only; the India branch is a separate question (ARENA-019).
+2026-12-08 ~22:15 PT (ARENA-019, "Apply to India"): the same rule now judges the India branch against NIFTY with its own
+list; RSI2_DIP retired there on the day (66 entry days, -37.4 bps per entry day). See india-radar/REGISTRY.md.
 

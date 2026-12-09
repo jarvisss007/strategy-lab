@@ -8,8 +8,8 @@ falsification contract is honest.**
 
 **STATUS 2026-12-08: §1 and §2 are RATIFIED for the US forward book
 (reports/arena_trades.csv), with the 60 entry days counted per family (ARENA-017;
-see Ratification at the end). The India branch is NOT covered yet. §3 and §4 are
-still DRAFT. Not one word of §1-§4 was changed.**
+see Ratification at the end). Extended the same night to the India branch's book
+against NIFTY (ARENA-019), with its own list. §3 and §4 are still DRAFT. Not one word of §1-§4 was changed.**
 
 ## Why this file exists
 
@@ -84,3 +84,9 @@ Claude. What it covers, and only this:
 - NOT covered: §2's second bullet (the carried deflation budget) bears only on a
   PASS, which changes no book, and stays open as README says; §3 and §4 were not
   asked and are not ratified.
+
+**2026-12-08 ~22:15 PT — extended to India (ARENA-019):** Anupam, "Apply to India".
+§1–§2 as ratified above now also judge the India branch's forward book against
+NIFTY (india-radar/reports/arena_trades.csv), 60 entry days per family, with India's
+own retired list (india-radar/reports/arena_retired.json). Retired there on the day:
+RSI2_DIP (66 entry days, -37.4 bps per entry day vs NIFTY).
