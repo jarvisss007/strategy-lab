@@ -6,6 +6,11 @@ them (one line in this file, dated). Until then they are the desk's stated
 intent, written while the answers are unknowable — which is the only time a
 falsification contract is honest.**
 
+**STATUS 2026-12-08: §1 and §2 are RATIFIED for the US forward book
+(reports/arena_trades.csv), with the 60 entry days counted per family (ARENA-017;
+see Ratification at the end). The India branch is NOT covered yet. §3 and §4 are
+still DRAFT. Not one word of §1-§4 was changed.**
+
 ## Why this file exists
 
 The forward book will, in a few months, show numbers. Whatever they are, a
@@ -58,3 +63,24 @@ statement about the OPERATOR, not the strategies, and this file cannot touch it.
 ## Ratification
 
 - [ ] Anupam — date and initial to freeze §1–§4 thresholds: ____________
+
+**2026-12-08 — §1–§2 ratified in chat (not initialled):** Anupam, Tue 2026-12-08
+~21:50 PT, his words "Ratify, retire all 8" (council register ARENA-017), answering
+"ratify the arena's 60-day rule as written, or retire RSI2_DIP alone?" after the
+US forward book showed eight families at 60+ entry days below zero. Recorded by
+Claude. What it covers, and only this:
+- the US forward book (reports/arena_trades.csv, vs SPY). India's book (vs NIFTY)
+  is not covered until he rules on it (asked separately, ARENA-019);
+- the 60 entry days are counted PER FAMILY, as the question put it to him and as
+  he applied it ("all 8"); §1's "a branch's book" is read as the gate for the
+  branch to speak at all, not as a count that would retire a family below 60;
+- a family at 60+ entry days with a negative day-clustered mean excess vs SPY is
+  RETIRED from forward entry: arena.py opens nothing for it, its open positions run
+  to their registered exits, and the backtest replay keeps it as a control. The
+  retired list (reports/arena_retired.json) only grows; a family returns only by a
+  ruling. Applied on the day to TREND_RIDER, DOUBLE_DIP, PULLBACK_50, PANIC_LITE,
+  BOLL_SNAP, RSI2_DIP, PANIC_BOUNCE, REVERSAL_3; the other four are judged when each
+  reaches 60.
+- NOT covered: §2's second bullet (the carried deflation budget) bears only on a
+  PASS, which changes no book, and stays open as README says; §3 and §4 were not
+  asked and are not ratified.

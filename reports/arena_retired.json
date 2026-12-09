@@ -1,0 +1,86 @@
+{
+ "_note": "ARENA-017 (ruled by Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8'). strategy-lab/PRE_REGISTRATION.md s1-s2 are ratified: a family whose forward book has 60+ distinct entry days and a NEGATIVE day-clustered mean excess vs SPY is RETIRED from forward entry. arena.py reads this file before every entry pass and opens nothing for a family listed here; open positions run to their registered exit; the backtest replay keeps every family as a control. APPEND-ONLY: arena.py adds a family the day it meets the rule and never removes one - only a ruling can.",
+ "rule": "PRE_REGISTRATION s1-s2, ratified 2026-12-08 (ARENA-017)",
+ "retired": {
+  "PANIC_BOUNCE": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 796,
+   "entry_days": 81,
+   "mean_excess_bps": -43.1,
+   "se_bps": 63.8,
+   "t": -0.68,
+   "book_through": "2026-12-04"
+  },
+  "PANIC_LITE": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 1308,
+   "entry_days": 89,
+   "mean_excess_bps": -79.7,
+   "se_bps": 39.3,
+   "t": -2.03,
+   "book_through": "2026-12-04"
+  },
+  "DOUBLE_DIP": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 601,
+   "entry_days": 78,
+   "mean_excess_bps": -102.8,
+   "se_bps": 57.8,
+   "t": -1.78,
+   "book_through": "2026-12-03"
+  },
+  "TREND_RIDER": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 163,
+   "entry_days": 63,
+   "mean_excess_bps": -225.9,
+   "se_bps": 85.3,
+   "t": -2.65,
+   "book_through": "2026-11-12"
+  },
+  "RSI2_DIP": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 889,
+   "entry_days": 92,
+   "mean_excess_bps": -44.3,
+   "se_bps": 32.2,
+   "t": -1.37,
+   "book_through": "2026-12-03"
+  },
+  "REVERSAL_3": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 497,
+   "entry_days": 80,
+   "mean_excess_bps": -22.3,
+   "se_bps": 31.0,
+   "t": -0.72,
+   "book_through": "2026-12-04"
+  },
+  "BOLL_SNAP": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 448,
+   "entry_days": 77,
+   "mean_excess_bps": -75.6,
+   "se_bps": 45.1,
+   "t": -1.67,
+   "book_through": "2026-12-01"
+  },
+  "PULLBACK_50": {
+   "retired_on": "2026-12-08",
+   "by": "ruling ARENA-017 (Anupam 2026-12-08 ~21:50 PT, 'Ratify, retire all 8')",
+   "n": 350,
+   "entry_days": 81,
+   "mean_excess_bps": -84.8,
+   "se_bps": 48.3,
+   "t": -1.76,
+   "book_through": "2026-12-01"
+  }
+ }
+}

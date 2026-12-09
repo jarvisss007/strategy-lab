@@ -19,7 +19,7 @@ the gate.
 
 Where that bar comes from: the "> 2 × standard error" test is the first bullet of
 [PRE_REGISTRATION §2](PRE_REGISTRATION.md). Section 2 was written for the forward
-book, the file is an unratified DRAFT, and its benchmark is SPY / NIFTY; the
+book, the file was an unratified DRAFT until 2026-12-08, when §1–§2 were ratified for the US forward book (ARENA-017; India and §3–§4 not), and its benchmark is SPY / NIFTY; the
 own-universe benchmark comes from Anupam's 2026-10-31 ruling. Its second bullet, the
 carried ~35-trial deflation budget, is **not** applied: the survey keeps its own
 per-family Deflated Sharpe, deflated over each family's 3–36 configs, and whether to

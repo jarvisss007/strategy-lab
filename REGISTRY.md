@@ -356,3 +356,29 @@ KNOWN BIASES, stated: the 120-name universe is survivorship-tilted and growth-he
 AGAINST value in-sample and the desk will not use that as an excuse either way. Build required
 before any run: point-in-time valuation history fetcher (SEC companyfacts, ~120 names). The desk's
 prediction is filed in stock-radar/agent/forecasts.csv BEFORE the fetcher exists.
+
+## RETIREMENTS FROM FORWARD ENTRY — 2026-12-08 (ARENA-017, PRE_REGISTRATION §1–§2 ratified for the US book)
+
+Ruled by Anupam in chat, Tue 2026-12-08 ~21:50 PT: "Ratify, retire all 8". PRE_REGISTRATION §1–§2 are ratified for the
+US forward book, 60 entry days counted per family: a family with 60+ distinct entry days and a NEGATIVE day-clustered
+mean excess vs SPY is retired from forward entry. No rule above is changed, re-tuned or deleted: each keeps its registered
+parameters and runs in the backtest replay as a control. Open forward positions run to their registered exits. The
+forward book's numbers, one mean per entry day, as of the ruling (closed non-void rows of reports/arena_trades.csv,
+entries through 2026-12-04):
+
+| Family | Entry days | Mean excess vs SPY (bps per entry day) | t | Trades |
+|---|---|---|---|---|
+| TREND_RIDER | 63 | -225.9 | -2.65 | 163 |
+| DOUBLE_DIP | 78 | -102.8 | -1.78 | 601 |
+| PULLBACK_50 | 81 | -84.8 | -1.76 | 350 |
+| PANIC_LITE | 89 | -79.7 | -2.03 | 1308 |
+| BOLL_SNAP | 77 | -75.6 | -1.67 | 448 |
+| RSI2_DIP | 92 | -44.3 | -1.37 | 889 |
+| PANIC_BOUNCE | 81 | -43.1 | -0.68 | 796 |
+| REVERSAL_3 | 80 | -22.3 | -0.72 | 497 |
+
+Not retired on 2026-12-08 because none has 60 entry days yet: DEEP_DIP (53), FRESH_HIGH (45), SHORT_EXT (22),
+STORM_DIP (9). The same rule judges each when it gets there; arena.py adds it to reports/arena_retired.json on that run.
+The list is append-only: a family comes back only by a ruling. Arena-wide on the same day: -62.6 bps per entry day vs
+SPY over 94 entry days (t -1.96). This covers the US forward book only; the India branch is a separate question (ARENA-019).
+

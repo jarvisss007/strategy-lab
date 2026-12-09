@@ -44,6 +44,15 @@ TRADES_F = os.path.join(REPORTS, "arena_trades.csv")
 VOIDS_F = os.path.join(REPORTS, "arena_voids.csv")
 COST = 0.001
 MAX_OPEN = 40      # raised 25→40 on 2026-07-25 (tempo sign-off in REGISTRY.md)
+# ARENA-017 (ruled by Anupam 2026-12-08, "Ratify, retire all 8"): PRE_REGISTRATION §1-§2 are RATIFIED. A family whose
+# forward book reaches 60 distinct entry days with a NEGATIVE day-clustered mean excess vs SPY is RETIRED from forward
+# entry: no new forward position, open ones run to their registered exit, and the backtest replay keeps it as a control.
+# The retired list is append-only; a family leaves it only by a ruling, never by this file.
+RETIRED_F = os.path.join(REPORTS, "arena_retired.json")
+RETIRE_MIN_DAYS = 60
+# the eight he ruled on by name: retired even if the file above is lost (prereg-reviewer 2026-12-08)
+RULED_RETIRED = ("TREND_RIDER", "DOUBLE_DIP", "PULLBACK_50", "PANIC_LITE", "BOLL_SNAP", "RSI2_DIP", "PANIC_BOUNCE",
+                 "REVERSAL_3")
 
 
 def is_void(row):
@@ -240,6 +249,65 @@ def stats(trades):
             # published is restated (BENCH-002), and neither number ranks, gates or retires anything.
             "event_mean_bps": round(sum(em) / k * 1e4, 1) if k else None,
             "event_hit_pct": round(100 * sum(1 for x in em if x > 0) / k, 1) if k else None}
+
+
+def day_clustered_excess(rows):
+    """PRE_REGISTRATION §2: one mean excess vs SPY per entry day, then the mean of those day means. Rows with no SPY
+    leg carry no reading and are left out of both the mean and the day count. Returns (entry_days, mean, se), the
+    mean and se as fractions (None when there is no reading; se None below two days)."""
+    ev = {}
+    for r in rows:
+        x = r.get("excess")
+        if x is None or x == "":
+            continue
+        ev.setdefault(r["entry_date"], []).append(float(x))
+    em = [sum(v) / len(v) for v in ev.values()]
+    k = len(em)
+    if not k:
+        return 0, None, None
+    m = sum(em) / k
+    se = math.sqrt(sum((x - m) ** 2 for x in em) / (k - 1)) / math.sqrt(k) if k > 1 else None
+    return k, m, se
+
+
+def load_retired():
+    """{strategy: record} of the families retired from forward entry (ARENA-017). Always holds the eight he ruled on by
+    name (RULED_RETIRED), so a lost file cannot un-retire them. A file that exists but cannot be read RAISES: main()
+    then opens nothing at all this run and says so, rather than guessing which families may trade."""
+    out = {}
+    if os.path.exists(RETIRED_F):
+        doc = json.load(open(RETIRED_F))
+        if not isinstance(doc, dict) or not isinstance(doc.get("retired"), dict):
+            raise ValueError("arena_retired.json has no 'retired' table")
+        out.update(doc["retired"])
+    for k in RULED_RETIRED:
+        out.setdefault(k, {"retired_on": "2026-12-08", "by": "ruling ARENA-017 (RULED_RETIRED in arena.py)"})
+    return out
+
+
+def retire_due(book, retired, as_of, by="arena.py (PRE_REGISTRATION §2, ARENA-017)"):
+    """The families the ratified rule retires that are not retired yet: >= RETIRE_MIN_DAYS entry days with a reading
+    and a mean below zero. `book` is the forward book's closed, non-void rows. Never returns a family already in
+    `retired`, so nothing here can un-retire one."""
+    due = {}
+    for k in STRATS:
+        if k in retired:
+            continue
+        rows = [r for r in book if r.get("strategy") == k]
+        days, m, se = day_clustered_excess(rows)
+        if days >= RETIRE_MIN_DAYS and m is not None and m < 0:
+            due[k] = {"retired_on": as_of, "by": by, "n": len(rows), "entry_days": days,
+                      "mean_excess_bps": round(m * 1e4, 1),
+                      "se_bps": round(se * 1e4, 1) if se else None,
+                      "t": round(m / se, 2) if se else None,
+                      "book_through": max(r["entry_date"] for r in rows)}
+    return due
+
+
+def may_open(s, ticker, held, count, retired):
+    """A forward entry is allowed only for a family that is not retired (ARENA-017), not already holding this ticker,
+    and under MAX_OPEN."""
+    return s not in retired and (s, ticker) not in held and count.get(s, 0) < MAX_OPEN
 
 
 def copied_bar_exits(trades):
@@ -511,6 +579,30 @@ def main():
     def frozen(c):
         return len(c) >= 3 and c[-1] == c[-2] == c[-3]
 
+    # ARENA-017: the ratified §2 retirement, decided on the SETTLED forward book (closed non-void rows already in
+    # arena_trades.csv, i.e. through the previous run) BEFORE any entry. A family that crosses today is retired
+    # from this run on; the list only grows.
+    try:
+        retired, retired_ok = load_retired(), True
+    except Exception as _e:   # a damaged list must never be read as "nobody is retired"
+        retired, retired_ok = {k: {"retired_on": "UNREADABLE"} for k in STRATS}, False
+        print(f"arena: reports/arena_retired.json is unreadable ({type(_e).__name__}: {_e}) - NO forward entry for any "
+              "family this run; exits proceed (ARENA-017)")
+    if not intraday and retired_ok:
+        _book = [r for r in csv.DictReader(open(TRADES_F)) if not is_void(r)] if os.path.exists(TRADES_F) else []
+        _due = retire_due(_book, retired, today)
+        if _due:
+            _doc = json.load(open(RETIRED_F)) if os.path.exists(RETIRED_F) else {"retired": {}}
+            _doc.setdefault("retired", {}).update(_due)
+            atomic_json(RETIRED_F, _doc, indent=1)
+            retired.update(_due)
+            for _k, _v in _due.items():
+                print(f"arena: {_k} RETIRED from forward entry (PRE_REGISTRATION §2): {_v['entry_days']} entry days, "
+                      f"mean excess {_v['mean_excess_bps']:+.1f} bps/day vs SPY (ARENA-017)")
+    if retired:
+        print(f"arena: {len(retired)} of {len(STRATS)} families retired from forward entry (ARENA-017): "
+              + ", ".join(sorted(retired)))
+
     skipped_frozen = []
     for e in (eq if not intraday else []):
         c = e["series_c"]; i = len(c) - 1
@@ -521,7 +613,7 @@ def main():
             continue
         reg, storm = regime(e["series_t"][i])
         for s in signals_at(c, i, storm):
-            if (s, e["ticker"]) in held or count.get(s, 0) >= MAX_OPEN:
+            if not may_open(s, e["ticker"], held, count, retired):
                 continue
             cfg = STRATS[s]
             still_open.append({"strategy": s, "ticker": e["ticker"],
@@ -800,7 +892,9 @@ def main():
                     "observation. The coach's standing test fires at 15.\n\n")
             for _k, _v in sorted(_ed.items(), key=lambda kv: -len(kv[1])):
                 f.write(f"- {_k}: **{len(_v)}** entry days"
-                        + (" — **test LIVE (>=15)**\n" if len(_v) >= 15 else "\n"))
+                        + (" — **test LIVE (>=15)**" if len(_v) >= 15 else "")
+                        + (f" — **RETIRED from forward entry {retired[_k]['retired_on']}** (PRE_REGISTRATION §2, ARENA-017)"
+                           if _k in retired else "") + "\n")
         # ARENA-007 (council S17 / S18 / S20, directed three sessions running from 2026-09-15; built 2026-09-28). Counts
         # published from the forward book; they change no bar, rank nothing and are not a gate.
         f.write("\n## One vote per entry day: council S17 / S18 / S20 (forward book)\n\n")
@@ -856,6 +950,7 @@ def main():
         "journals": journals,
         "blotter_backtest": sorted((t for v in bt.values() for t in v),
                                    key=lambda t: t["exit_date"], reverse=True),
+        "retired": retired,   # ARENA-017: families retired from forward entry (the replay above keeps them)
         "forward": {"open": sorted(still_open, key=lambda p: p["strategy"]),
                     "stats": fwd_stats,
                     "by_regime": fwd_rhythm,
