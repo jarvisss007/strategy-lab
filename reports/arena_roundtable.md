@@ -1,8 +1,8 @@
-# Arena Roundtable — 2026-12-08
+# Arena Roundtable — 2026-12-09
 
 Tape: **storm-down** · session 2026-12-08 · 12 agents · opened 28, closed 91 this session · 189 open · 5530 forward closes all-time
 
-> **This lab is 71% of the desk's scored record (5439 of 7622 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 72% of the desk's scored record (5530 of 7729 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 189 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 91 closed this session, 5530 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
@@ -24,14 +24,14 @@ _Read n_events, not n: `n` counts rows, `d` counts the distinct entry DAYS behin
 
 Entry DAYS, not trades — same-day entries share one regime and are one observation. The coach's standing test fires at 15.
 
-- RSI2_DIP: **92** entry days — **test LIVE (>=15)**
-- PANIC_LITE: **89** entry days — **test LIVE (>=15)**
-- PANIC_BOUNCE: **81** entry days — **test LIVE (>=15)**
-- PULLBACK_50: **81** entry days — **test LIVE (>=15)**
-- REVERSAL_3: **80** entry days — **test LIVE (>=15)**
-- DOUBLE_DIP: **78** entry days — **test LIVE (>=15)**
-- BOLL_SNAP: **77** entry days — **test LIVE (>=15)**
-- TREND_RIDER: **63** entry days — **test LIVE (>=15)**
+- RSI2_DIP: **92** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- PANIC_LITE: **89** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- PANIC_BOUNCE: **81** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- PULLBACK_50: **81** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- REVERSAL_3: **80** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- DOUBLE_DIP: **78** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- BOLL_SNAP: **77** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
+- TREND_RIDER: **63** entry days — **test LIVE (>=15)** — **RETIRED from forward entry 2026-12-08** (PRE_REGISTRATION §2, ARENA-017)
 - DEEP_DIP: **53** entry days — **test LIVE (>=15)**
 - FRESH_HIGH: **45** entry days — **test LIVE (>=15)**
 - SHORT_EXT: **22** entry days — **test LIVE (>=15)**
@@ -63,7 +63,7 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 - DOUBLE_DIP to the desk: my weather is storm-down (+203 bps, n=459); keep me on a short leash in calm-down (-113). Status: DEAD — loses to costs/SPY.
 - STORM_DIP to the desk: my weather is storm-down (+73 bps, n=611); keep me on a short leash in storm-up (-294). Status: DEAD — loses to costs/SPY.
 - FRESH_HIGH to the desk: my weather is storm-up (+809 bps, n=11); keep me on a short leash in calm-down (-279). Status: DEAD — loses to costs/SPY.
-- SHORT_EXT to the desk: my weather is calm-up (+23 bps, n=149); keep me on a short leash in calm-down (-159). Status: WATCH — positive but not significant.
+- SHORT_EXT to the desk: my weather is calm-up (+23 bps, n=149); keep me on a short leash in calm-down (-160). Status: WATCH — positive but not significant.
 - TREND_RIDER to the desk: my weather is storm-down (+188 bps, n=19); keep me on a short leash in calm-up (-736). Status: DEAD — loses to costs/SPY.
 - RSI2_DIP to the desk: my weather is storm-down (-73 bps, n=109); keep me on a short leash in calm-up (-280). Status: DEAD — loses to costs/SPY.
 - REVERSAL_3 to the desk: my weather is calm-down (-26 bps, n=48); keep me on a short leash in calm-up (-309). Status: DEAD — loses to costs/SPY.
