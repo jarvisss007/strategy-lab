@@ -384,3 +384,6 @@ SPY over 94 entry days (t -1.96). This covers the US forward book only; the Indi
 2026-12-08 ~22:15 PT (ARENA-019, "Apply to India"): the same rule now judges the India branch against NIFTY with its own
 list; RSI2_DIP retired there on the day (66 entry days, -37.4 bps per entry day). See india-radar/REGISTRY.md.
 
+2026-12-10 (ARENA-020, "Fixed looks: 60, 120, 180"): retirement is judged at fixed looks - the first run at 60 entry
+days, then 120, 180, ... - retired if below zero at a look, not re-judged between looks. A family kept at a look is
+recorded under "looks" in reports/arena_retired.json; kept is not a pass. Applies to both arenas.

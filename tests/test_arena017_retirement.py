@@ -15,6 +15,7 @@ What these pin:
   * main() reads the list before the entry loop and every entry goes through may_open(retired);
   * a full main() run on a copy of the books opens nothing for a retired family (skipped inside the intraday window,
     where main() opens nothing at all, or without the Mac's radar.json).
+ARENA-020 (2026-12-10): retire_due now takes a REQUIRED looks table; these one-off readings pass a fresh {}.
 Run: /opt/anaconda3/bin/python -m pytest -q tests/test_arena017_retirement.py
 """
 import ast
@@ -44,14 +45,14 @@ def book(strategy, days, excess, per_day=1, first="2026-01-01"):
 
 def test_01_sixty_days_below_zero_retires_and_fifty_nine_does_not():
     assert arena.RETIRE_MIN_DAYS == 60
-    due = arena.retire_due(book("RSI2_DIP", 60, "-0.001"), {}, "2026-12-08")
+    due = arena.retire_due(book("RSI2_DIP", 60, "-0.001"), {}, "2026-12-08", looks={})
     assert set(due) == {"RSI2_DIP"} and due["RSI2_DIP"]["entry_days"] == 60 and due["RSI2_DIP"]["mean_excess_bps"] == -10.0
-    assert arena.retire_due(book("RSI2_DIP", 59, "-0.001"), {}, "2026-12-08") == {}
+    assert arena.retire_due(book("RSI2_DIP", 59, "-0.001"), {}, "2026-12-08", looks={}) == {}
 
 
 def test_02_a_mean_at_or_above_zero_is_not_retired():
-    assert arena.retire_due(book("RSI2_DIP", 80, "0.0"), {}, "2026-12-08") == {}
-    assert arena.retire_due(book("RSI2_DIP", 80, "0.002"), {}, "2026-12-08") == {}
+    assert arena.retire_due(book("RSI2_DIP", 80, "0.0"), {}, "2026-12-08", looks={}) == {}
+    assert arena.retire_due(book("RSI2_DIP", 80, "0.002"), {}, "2026-12-08", looks={}) == {}
 
 
 def test_03_one_vote_per_entry_day_and_rows_without_a_spy_leg_carry_no_reading():
@@ -59,17 +60,17 @@ def test_03_one_vote_per_entry_day_and_rows_without_a_spy_leg_carry_no_reading()
     rows += [{"strategy": "BOLL_SNAP", "entry_date": "2026-01-01", "excess": "-0.05"}] * 30   # one bad day, 30 rows
     k, m, _ = arena.day_clustered_excess(rows)
     assert k == 60 and m > 0, "30 rows on one day are one vote, not 30"
-    assert arena.retire_due(rows, {}, "x") == {}
+    assert arena.retire_due(rows, {}, "x", looks={}) == {}
     blank = book("BOLL_SNAP", 70, "")                                      # no SPY leg anywhere: no reading, no days
-    assert arena.day_clustered_excess(blank) == (0, None, None) and arena.retire_due(blank, {}, "x") == {}
+    assert arena.day_clustered_excess(blank) == (0, None, None) and arena.retire_due(blank, {}, "x", looks={}) == {}
 
 
 def test_04_the_list_only_grows():
     rows = book("RSI2_DIP", 90, "-0.001") + book("DEEP_DIP", 90, "-0.001")
     already = {"RSI2_DIP": {"retired_on": "2026-12-08"}}
-    due = arena.retire_due(rows, already, "2027-01-04")
+    due = arena.retire_due(rows, already, "2027-01-04", looks={})
     assert set(due) == {"DEEP_DIP"}, "a retired family is never returned again"
-    assert arena.retire_due(book("RSI2_DIP", 90, "0.01"), already, "2027-01-04") == {}
+    assert arena.retire_due(book("RSI2_DIP", 90, "0.01"), already, "2027-01-04", looks={}) == {}
     assert "RSI2_DIP" in already, "nothing in retire_due removes a family"
 
 
@@ -88,7 +89,7 @@ def test_06_the_list_on_disk_holds_the_eight_he_ruled_on_each_meeting_the_rule_a
     for k in RULED:
         assert doc["retired"][k]["retired_on"] == "2026-12-08" and "ARENA-017" in doc["retired"][k]["by"], k
     rows = [r for r in csv.DictReader(open(arena.TRADES_F)) if not arena.is_void(r) and r["exit_date"] <= "2026-12-08"]
-    assert set(arena.retire_due(rows, {}, "2026-12-08")) == RULED, "the rule, run on the book as it stood, retires these eight"
+    assert set(arena.retire_due(rows, {}, "2026-12-08", looks={})) == RULED, "the rule, run on the book as it stood, retires these eight"
 
 
 def test_07_the_replay_keeps_every_family_as_a_control():

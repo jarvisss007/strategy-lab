@@ -48,8 +48,14 @@ MAX_OPEN = 40      # raised 25→40 on 2026-07-25 (tempo sign-off in REGISTRY.md
 # forward book reaches 60 distinct entry days with a NEGATIVE day-clustered mean excess vs SPY is RETIRED from forward
 # entry: no new forward position, open ones run to their registered exit, and the backtest replay keeps it as a control.
 # The retired list is append-only; a family leaves it only by a ruling, never by this file.
+# ARENA-020 (ruled by Anupam 2026-12-10, "Fixed looks: 60, 120, 180"): a family is judged at FIXED LOOKS only - the
+# first run at which its closed-row entry days reach 60, then 120, 180, ... - and is retired at any look where its mean
+# is below zero. Between looks it is not re-judged. A family kept at a look is NOT a pass (§2's full bar still applies).
+# The looks taken are kept, append-only, in the same file under "looks", so a kept family is not judged again until
+# its next look. Ruled out: judging on every run (the arenas drift to empty) and a single look at 60.
 RETIRED_F = os.path.join(REPORTS, "arena_retired.json")
 RETIRE_MIN_DAYS = 60
+RETIRE_LOOK_EVERY = 60
 # the eight he ruled on by name: retired even if the file above is lost (prereg-reviewer 2026-12-08)
 RULED_RETIRED = ("TREND_RIDER", "DOUBLE_DIP", "PULLBACK_50", "PANIC_LITE", "BOLL_SNAP", "RSI2_DIP", "PANIC_BOUNCE",
                  "REVERSAL_3")
@@ -285,22 +291,55 @@ def load_retired():
     return out
 
 
-def retire_due(book, retired, as_of, by="arena.py (PRE_REGISTRATION §2, ARENA-017)"):
-    """The families the ratified rule retires that are not retired yet: >= RETIRE_MIN_DAYS entry days with a reading
-    and a mean below zero. `book` is the forward book's closed, non-void rows. Never returns a family already in
-    `retired`, so nothing here can un-retire one."""
+def load_looks(path=None):
+    """ARENA-020: {family: [look records]} - the fixed looks already taken, from `path` (default this arena's
+    RETIRED_F). No file, or no "looks" key yet, means no look taken. A "looks" entry that is not a table of lists
+    RAISES, like a damaged retired list: main() then opens nothing this run."""
+    path = path or RETIRED_F
+    if not os.path.exists(path):
+        return {}
+    looks = json.load(open(path)).get("looks", {})
+    if not isinstance(looks, dict) or not all(isinstance(v, list) for v in looks.values()):
+        raise ValueError("arena_retired.json 'looks' is not a table of lists")
+    for k, recs in looks.items():   # prereg-reviewer 2026-12-10: a damaged record must stop entries, never be read as look 0
+        for x in recs:
+            lk = x.get("look") if isinstance(x, dict) else None
+            if not (isinstance(lk, int) and not isinstance(lk, bool) and lk >= RETIRE_MIN_DAYS
+                    and lk % RETIRE_LOOK_EVERY == 0 and x.get("judged_on")):
+                raise ValueError(f"arena_retired.json 'looks' has a damaged record for {k}: {x!r}")
+    return looks
+
+
+def retire_due(book, retired, as_of, by="arena.py (PRE_REGISTRATION §2, ARENA-017/020)", *, looks):
+    """The families the ratified rule retires that are not retired yet. `book` is the forward book's closed, non-void
+    rows. Never returns a family already in `retired`, so nothing here can un-retire one.
+
+    ARENA-020 (fixed looks): a family is judged only when its entry days have reached a look (60, 120, 180, ...) it
+    has not been judged at - the look is the highest multiple of RETIRE_LOOK_EVERY at or below its entry days, so a
+    family that jumps from 59 to 125 days is judged once, at 120. Below zero at the look -> returned (retired), its
+    record carrying the look. At or above zero -> KEPT: a record is APPENDED to `looks[family]` (the caller saves it)
+    and the family is not judged again until its next look. `looks` is REQUIRED (keyword-only): main() passes the table
+    load_looks() returned; a one-off reading passes a fresh {} and throws it away. There is no default, so no caller
+    can fall back to judging on every run without saying so."""
     due = {}
     for k in STRATS:
         if k in retired:
             continue
         rows = [r for r in book if r.get("strategy") == k]
         days, m, se = day_clustered_excess(rows)
-        if days >= RETIRE_MIN_DAYS and m is not None and m < 0:
-            due[k] = {"retired_on": as_of, "by": by, "n": len(rows), "entry_days": days,
-                      "mean_excess_bps": round(m * 1e4, 1),
-                      "se_bps": round(se * 1e4, 1) if se else None,
-                      "t": round(m / se, 2) if se else None,
-                      "book_through": max(r["entry_date"] for r in rows)}
+        if days < RETIRE_MIN_DAYS or m is None:
+            continue
+        look = (days // RETIRE_LOOK_EVERY) * RETIRE_LOOK_EVERY
+        taken = looks.get(k, [])
+        if look <= max((x.get("look", 0) for x in taken), default=0):
+            continue
+        rec = {"look": look, "n": len(rows), "entry_days": days, "mean_excess_bps": round(m * 1e4, 1),
+               "se_bps": round(se * 1e4, 1) if se else None, "t": round(m / se, 2) if se else None,
+               "book_through": max(r["entry_date"] for r in rows)}
+        if m < 0:
+            due[k] = {"retired_on": as_of, "by": by, **rec}
+        else:
+            looks.setdefault(k, []).append({"judged_on": as_of, "result": "KEPT", "by": by, **rec})
     return due
 
 
@@ -583,22 +622,35 @@ def main():
     # arena_trades.csv, i.e. through the previous run) BEFORE any entry. A family that crosses today is retired
     # from this run on; the list only grows.
     try:
-        retired, retired_ok = load_retired(), True
+        retired, looks, retired_ok = load_retired(), load_looks(), True
     except Exception as _e:   # a damaged list must never be read as "nobody is retired"
-        retired, retired_ok = {k: {"retired_on": "UNREADABLE"} for k in STRATS}, False
+        retired, looks, retired_ok = {k: {"retired_on": "UNREADABLE"} for k in STRATS}, {}, False
         print(f"arena: reports/arena_retired.json is unreadable ({type(_e).__name__}: {_e}) - NO forward entry for any "
               "family this run; exits proceed (ARENA-017)")
     if not intraday and retired_ok:
         _book = [r for r in csv.DictReader(open(TRADES_F)) if not is_void(r)] if os.path.exists(TRADES_F) else []
-        _due = retire_due(_book, retired, today)
-        if _due:
+        _n_looks = sum(len(v) for v in looks.values())
+        _due = retire_due(_book, retired, today, looks=looks)   # ARENA-020: judged at fixed looks only
+        _kept = [(_k, _L[-1]) for _k, _L in looks.items() if _L and _L[-1].get("judged_on") == today]
+        if _due or sum(len(v) for v in looks.values()) != _n_looks:
             _doc = json.load(open(RETIRED_F)) if os.path.exists(RETIRED_F) else {"retired": {}}
             _doc.setdefault("retired", {}).update(_due)
+            _have = _doc.setdefault("looks", {})   # merged, never replaced: a look already on disk is kept as it is
+            for _k, _L in looks.items():
+                _seen = {x["look"] for x in _have.get(_k, [])}
+                _have.setdefault(_k, []).extend(x for x in _L if x["look"] not in _seen)
+            _doc.setdefault("_note_looks", "ARENA-020 (ruled by Anupam 2026-12-10, 'Fixed looks: 60, 120, 180'): a family "
+                            "is judged at fixed looks - the first run its closed-row entry days reach 60, then 120, 180, ... - "
+                            "and retired at a look where its mean is below zero. 'looks' lists the looks a family was KEPT at "
+                            "(not a pass). Append-only; the _note above predates this ruling.")
             atomic_json(RETIRED_F, _doc, indent=1)
             retired.update(_due)
             for _k, _v in _due.items():
-                print(f"arena: {_k} RETIRED from forward entry (PRE_REGISTRATION §2): {_v['entry_days']} entry days, "
-                      f"mean excess {_v['mean_excess_bps']:+.1f} bps/day vs SPY (ARENA-017)")
+                print(f"arena: {_k} RETIRED from forward entry at the {_v['look']}-day look (PRE_REGISTRATION §2): "
+                      f"{_v['entry_days']} entry days, mean excess {_v['mean_excess_bps']:+.1f} bps/day vs SPY (ARENA-017/020)")
+            for _k, _v in _kept:
+                print(f"arena: {_k} KEPT at the {_v['look']}-day look: {_v['entry_days']} entry days, mean excess "
+                      f"{_v['mean_excess_bps']:+.1f} bps/day vs SPY - not a pass; next look at {_v['look'] + RETIRE_LOOK_EVERY} (ARENA-020)")
     if retired:
         print(f"arena: {len(retired)} of {len(STRATS)} families retired from forward entry (ARENA-017): "
               + ", ".join(sorted(retired)))
@@ -894,7 +946,11 @@ def main():
                 f.write(f"- {_k}: **{len(_v)}** entry days"
                         + (" — **test LIVE (>=15)**" if len(_v) >= 15 else "")
                         + (f" — **RETIRED from forward entry {retired[_k]['retired_on']}** (PRE_REGISTRATION §2, ARENA-017)"
-                           if _k in retired else "") + "\n")
+                           if _k in retired else "")
+                        + (f" — kept at the {looks[_k][-1]['look']}-day look {looks[_k][-1]['judged_on']} "
+                           f"({looks[_k][-1]['mean_excess_bps']:+.1f} bps/day; not a pass; next look at "
+                           f"{looks[_k][-1]['look'] + RETIRE_LOOK_EVERY}, ARENA-020)"
+                           if _k not in retired and looks.get(_k) else "") + "\n")
         # ARENA-007 (council S17 / S18 / S20, directed three sessions running from 2026-09-15; built 2026-09-28). Counts
         # published from the forward book; they change no bar, rank nothing and are not a gate.
         f.write("\n## One vote per entry day: council S17 / S18 / S20 (forward book)\n\n")
@@ -951,6 +1007,7 @@ def main():
         "blotter_backtest": sorted((t for v in bt.values() for t in v),
                                    key=lambda t: t["exit_date"], reverse=True),
         "retired": retired,   # ARENA-017: families retired from forward entry (the replay above keeps them)
+        "looks": looks,       # ARENA-020: fixed looks taken (families kept at a look; not a pass)
         "forward": {"open": sorted(still_open, key=lambda p: p["strategy"]),
                     "stats": fwd_stats,
                     "by_regime": fwd_rhythm,

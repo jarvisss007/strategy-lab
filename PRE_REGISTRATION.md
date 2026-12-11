@@ -90,3 +90,16 @@ Claude. What it covers, and only this:
 NIFTY (india-radar/reports/arena_trades.csv), 60 entry days per family, with India's
 own retired list (india-radar/reports/arena_retired.json). Retired there on the day:
 RSI2_DIP (66 entry days, -37.4 bps per entry day vs NIFTY).
+
+**2026-12-10 — when a family is judged (ARENA-020):** Anupam, "Fixed looks: 60, 120,
+180". §2's "at 60+ days" is read as FIXED LOOKS: a family is judged at the first run
+at which its closed-row entry days reach 60, then again at 120, 180 and each further
+60, and is RETIRED at any look where its day-clustered mean is below zero. Between
+looks it is not re-judged. If several entry days close at once and a family passes
+more than one look between two runs (59 to 125, say), it is judged once, at the highest
+look reached (120), on all its closed days at that run. A family at or above zero at a
+look keeps trading; that is
+NOT a pass (a pass still needs §2 in full, including the deflation budget that stays
+unratified). Applies to the US and India books alike. Ruled out: judging on every run
+(the reading as built on 12-08) and a single look at 60. No family was affected
+retroactively: on 12-10 no unretired family in either book had reached 60.
