@@ -1,4 +1,4 @@
-# Arena Roundtable — 2026-12-12
+# Arena Roundtable — 2026-12-13
 
 Tape: **storm-down** · session 2026-12-11 · 12 agents · opened 0, closed 12 this session · 88 open · 5675 forward closes all-time
 
