@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07 06:23 PST",
+ "built": "2026-12-13 10:44 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -7020,33 +7020,13 @@
  },
  "upcoming_universe": [
   {
-   "date": "2026-12-08",
-   "ticker": "SNPS",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-08",
-   "ticker": "AVAV",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-09",
-   "ticker": "AVGO",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-09",
-   "ticker": "ADBE",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-10",
-   "ticker": "COST",
-   "when": "time-after-hours"
-  },
-  {
    "date": "2026-12-14",
    "ticker": "ORCL",
+   "when": "time-after-hours"
+  },
+  {
+   "date": "2026-12-15",
+   "ticker": "HEI",
    "when": "time-after-hours"
   },
   {
@@ -7058,16 +7038,11 @@
    "date": "2026-12-17",
    "ticker": "NKE",
    "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-17",
-   "ticker": "HEI",
-   "when": "time-not-supplied"
   }
  ],
- "upcoming_all_count": 204,
+ "upcoming_all_count": 116,
  "calendar_status": "ok",
- "calendar_days_ok": 10,
+ "calendar_days_ok": 9,
  "calendar_days_err": 0,
  "calendar_days_failed": []
 }
