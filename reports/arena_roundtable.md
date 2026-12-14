@@ -1,8 +1,8 @@
-# Arena Roundtable — 2026-12-13
+# Arena Roundtable — 2026-12-14
 
 Tape: **storm-down** · session 2026-12-11 · 12 agents · opened 0, closed 12 this session · 88 open · 5675 forward closes all-time
 
-> **This lab is 71% of the desk's scored record (5675 of 7946 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 71% of the desk's scored record (5675 of 7957 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 88 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 12 closed this session, 5675 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
@@ -53,7 +53,7 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 - REVERSAL_3: per-entry-day mean -28 bps over 82 entry days (row mean -51, n=501) · win rate per entry day 40% (row hit 44%)
 - BOLL_SNAP: per-entry-day mean -57 bps over 80 entry days (row mean +82, n=453) · win rate per entry day 44% (row hit 51%)
 - PULLBACK_50: per-entry-day mean -79 bps over 84 entry days (row mean -67, n=359) · win rate per entry day 49% (row hit 47%)
-- Exits on copied/zero-volume bars: **0** of 5334 forward exits tested; 341 exit(s) have no bar in data/open, close and volume.csv to test, counted untested, not clean
+- Exits on copied/zero-volume bars: **0** of 5589 forward exits tested; 86 exit(s) have no bar in data/open, close and volume.csv to test, counted untested, not clean
 
 ## Notes to the desk
 
