@@ -7,7 +7,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "PCT",
    "n_days": 21,
-   "avg_eff": 0.299,
+   "avg_eff": 0.3,
    "pct_trend": 28.6,
    "pct_chop": 28.6,
    "pct_mixed": 42.9,
@@ -16,7 +16,7 @@ window.DAYTYPE_DATA = {
    "avg_largest_swing_pct": 7.4,
    "tradeable_pct": 100.0,
    "unusual_pct": 52.4,
-   "character": "CHOPPY"
+   "character": "BALANCED"
   },
   {
    "ticker": "CBRS",
@@ -49,7 +49,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "RGTI",
    "n_days": 21,
-   "avg_eff": 0.431,
+   "avg_eff": 0.43,
    "pct_trend": 57.1,
    "pct_chop": 19.0,
    "pct_mixed": 23.8,
@@ -95,7 +95,7 @@ window.DAYTYPE_DATA = {
    "pct_trend": 42.9,
    "pct_chop": 23.8,
    "pct_mixed": 33.3,
-   "avg_path_pct": 12.8,
+   "avg_path_pct": 12.7,
    "avg_range_pct": 6.5,
    "avg_largest_swing_pct": 6.0,
    "tradeable_pct": 66.7,
@@ -105,7 +105,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "ASTS",
    "n_days": 21,
-   "avg_eff": 0.354,
+   "avg_eff": 0.353,
    "pct_trend": 33.3,
    "pct_chop": 38.1,
    "pct_mixed": 28.6,
@@ -183,7 +183,7 @@ window.DAYTYPE_DATA = {
    "avg_range_pct": 5.8,
    "avg_largest_swing_pct": 5.1,
    "tradeable_pct": 38.1,
-   "unusual_pct": 42.9,
+   "unusual_pct": 33.3,
    "character": "BALANCED"
   },
   {
@@ -203,7 +203,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "BE",
    "n_days": 21,
-   "avg_eff": 0.302,
+   "avg_eff": 0.301,
    "pct_trend": 33.3,
    "pct_chop": 57.1,
    "pct_mixed": 9.5,
@@ -245,7 +245,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "ONDS",
    "n_days": 21,
-   "avg_eff": 0.353,
+   "avg_eff": 0.355,
    "pct_trend": 38.1,
    "pct_chop": 42.9,
    "pct_mixed": 19.0,
@@ -271,20 +271,6 @@ window.DAYTYPE_DATA = {
    "character": "BALANCED"
   },
   {
-   "ticker": "SOUN",
-   "n_days": 21,
-   "avg_eff": 0.416,
-   "pct_trend": 47.6,
-   "pct_chop": 23.8,
-   "pct_mixed": 28.6,
-   "avg_path_pct": 9.3,
-   "avg_range_pct": 5.3,
-   "avg_largest_swing_pct": 4.3,
-   "tradeable_pct": 33.3,
-   "unusual_pct": 76.2,
-   "character": "BALANCED"
-  },
-  {
    "ticker": "INOD",
    "n_days": 21,
    "avg_eff": 0.321,
@@ -296,6 +282,20 @@ window.DAYTYPE_DATA = {
    "avg_largest_swing_pct": 4.3,
    "tradeable_pct": 28.6,
    "unusual_pct": 14.3,
+   "character": "BALANCED"
+  },
+  {
+   "ticker": "SOUN",
+   "n_days": 21,
+   "avg_eff": 0.419,
+   "pct_trend": 47.6,
+   "pct_chop": 23.8,
+   "pct_mixed": 28.6,
+   "avg_path_pct": 9.2,
+   "avg_range_pct": 5.3,
+   "avg_largest_swing_pct": 4.3,
+   "tradeable_pct": 33.3,
+   "unusual_pct": 76.2,
    "character": "BALANCED"
   },
   {
@@ -427,7 +427,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "LASR",
    "n_days": 21,
-   "avg_eff": 0.43,
+   "avg_eff": 0.429,
    "pct_trend": 52.4,
    "pct_chop": 19.0,
    "pct_mixed": 28.6,
@@ -679,7 +679,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "SYM",
    "n_days": 21,
-   "avg_eff": 0.535,
+   "avg_eff": 0.536,
    "pct_trend": 61.9,
    "pct_chop": 9.5,
    "pct_mixed": 28.6,
@@ -777,7 +777,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "Q",
    "n_days": 21,
-   "avg_eff": 0.438,
+   "avg_eff": 0.437,
    "pct_trend": 42.9,
    "pct_chop": 23.8,
    "pct_mixed": 33.3,
@@ -1143,13 +1143,13 @@ window.DAYTYPE_DATA = {
    "n_days": 21,
    "avg_eff": 0.524,
    "pct_trend": 57.1,
-   "pct_chop": 28.6,
-   "pct_mixed": 14.3,
+   "pct_chop": 33.3,
+   "pct_mixed": 9.5,
    "avg_path_pct": 4.3,
    "avg_range_pct": 3.2,
    "avg_largest_swing_pct": 3.2,
    "tradeable_pct": 0.0,
-   "unusual_pct": 42.9,
+   "unusual_pct": 57.1,
    "character": "QUIET"
   },
   {
@@ -1407,7 +1407,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "CRUS",
    "n_days": 21,
-   "avg_eff": 0.806,
+   "avg_eff": 0.807,
    "pct_trend": 90.5,
    "pct_chop": 4.8,
    "pct_mixed": 4.8,
@@ -1813,7 +1813,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "PYPL",
    "n_days": 21,
-   "avg_eff": 0.785,
+   "avg_eff": 0.784,
    "pct_trend": 90.5,
    "pct_chop": 4.8,
    "pct_mixed": 4.8,
@@ -1897,7 +1897,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "UNP",
    "n_days": 12,
-   "avg_eff": 0.781,
+   "avg_eff": 0.782,
    "pct_trend": 83.3,
    "pct_chop": 8.3,
    "pct_mixed": 8.3,
@@ -1980,10 +1980,10 @@ window.DAYTYPE_DATA = {
   },
   {
    "ticker": "CVX",
-   "n_days": 14,
+   "n_days": 13,
    "avg_eff": 0.681,
-   "pct_trend": 85.7,
-   "pct_chop": 14.3,
+   "pct_trend": 84.6,
+   "pct_chop": 15.4,
    "pct_mixed": 0.0,
    "avg_path_pct": 2.1,
    "avg_range_pct": 2.0,
@@ -2037,7 +2037,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "COST",
    "n_days": 9,
-   "avg_eff": 0.733,
+   "avg_eff": 0.738,
    "pct_trend": 88.9,
    "pct_chop": 11.1,
    "pct_mixed": 0.0,
@@ -2051,7 +2051,7 @@ window.DAYTYPE_DATA = {
   {
    "ticker": "MO",
    "n_days": 12,
-   "avg_eff": 0.88,
+   "avg_eff": 0.881,
    "pct_trend": 100.0,
    "pct_chop": 0.0,
    "pct_mixed": 0.0,

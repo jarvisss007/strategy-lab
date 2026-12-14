@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14 05:50 PST",
+ "built": "2026-12-14 06:32 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -861,7 +861,7 @@
     "same_day_oc": 1.68,
     "oc_hit": 80.0,
     "drift_5d": -2.57,
-    "drift_21d": -7.57
+    "drift_21d": -7.58
    },
    "down": {
     "n": 24,
@@ -5981,7 +5981,7 @@
   },
   "COST": {
    "n_events": 8,
-   "avg_abs_gap": 4.79,
+   "avg_abs_gap": 4.8,
    "pct_gap_up": 37.5,
    "up": null,
    "down": {
@@ -7040,7 +7040,7 @@
    "when": "time-after-hours"
   }
  ],
- "upcoming_all_count": 123,
+ "upcoming_all_count": 122,
  "calendar_status": "ok",
  "calendar_days_ok": 9,
  "calendar_days_err": 0,
