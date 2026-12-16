@@ -2,25 +2,13 @@
  "open": [
   {
    "strategy": "TREND_RIDER",
-   "ticker": "PYPL",
-   "side": 1,
-   "hold": 15,
-   "entry_date": "2026-11-24",
-   "entry_t": 20781,
-   "entry_px": 56.17,
-   "mtm": -0.0433,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "TREND_RIDER",
    "ticker": "MOH",
    "side": 1,
    "hold": 15,
    "entry_date": "2026-11-25",
    "entry_t": 20782,
    "entry_px": 205.64,
-   "mtm": 0.05251,
+   "mtm": 0.07513,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -32,7 +20,7 @@
    "entry_date": "2026-11-25",
    "entry_t": 20782,
    "entry_px": 83.99,
-   "mtm": -0.03165,
+   "mtm": -0.01914,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -44,7 +32,7 @@
    "entry_date": "2026-11-27",
    "entry_t": 20784,
    "entry_px": 366.76,
-   "mtm": 0.20361,
+   "mtm": 0.23933,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -56,7 +44,7 @@
    "entry_date": "2026-11-27",
    "entry_t": 20784,
    "entry_px": 179.27,
-   "mtm": -0.15099,
+   "mtm": -0.12505,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -68,7 +56,7 @@
    "entry_date": "2026-11-30",
    "entry_t": 20787,
    "entry_px": 258.74,
-   "mtm": -0.05132,
+   "mtm": -0.03466,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -80,7 +68,7 @@
    "entry_date": "2026-11-30",
    "entry_t": 20787,
    "entry_px": 412.92,
-   "mtm": 0.02842,
+   "mtm": 0.02924,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -92,7 +80,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 295.0,
-   "mtm": -0.09105,
+   "mtm": -0.07569,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -104,7 +92,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 79.51,
-   "mtm": -0.083,
+   "mtm": -0.08702,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -116,7 +104,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 227.22,
-   "mtm": -0.18653,
+   "mtm": -0.15731,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -128,7 +116,7 @@
    "entry_date": "2026-12-02",
    "entry_t": 20789,
    "entry_px": 183.84,
-   "mtm": -0.03344,
+   "mtm": -0.00679,
    "days_left": 5,
    "regime": "calm-down"
   },
@@ -140,20 +128,8 @@
    "entry_date": "2026-12-02",
    "entry_t": 20789,
    "entry_px": 41.27,
-   "mtm": -0.04077,
+   "mtm": -0.02114,
    "days_left": 5,
-   "regime": "calm-down"
-  },
-  {
-   "strategy": "DEEP_DIP",
-   "ticker": "MU",
-   "side": 1,
-   "hold": 10,
-   "entry_date": "2026-12-02",
-   "entry_t": 20789,
-   "entry_px": 719.51,
-   "mtm": 0.08429,
-   "days_left": 0,
    "regime": "calm-down"
   },
   {
@@ -164,7 +140,7 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 271.62,
-   "mtm": -0.1599,
+   "mtm": -0.13634,
    "days_left": 6,
    "regime": "calm-down"
   },
@@ -176,7 +152,7 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 461.91,
-   "mtm": -0.04474,
+   "mtm": -0.01638,
    "days_left": 1,
    "regime": "calm-down"
   },
@@ -188,7 +164,7 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 232.17,
-   "mtm": -0.13165,
+   "mtm": -0.09947,
    "days_left": 1,
    "regime": "calm-down"
   },
@@ -200,7 +176,7 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 109.06,
-   "mtm": 0.08062,
+   "mtm": 0.09969,
    "days_left": 6,
    "regime": "calm-down"
   },
@@ -212,7 +188,7 @@
    "entry_date": "2026-12-04",
    "entry_t": 20791,
    "entry_px": 79.28,
-   "mtm": -0.05523,
+   "mtm": -0.05977,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -224,7 +200,7 @@
    "entry_date": "2026-12-04",
    "entry_t": 20791,
    "entry_px": 144.56,
-   "mtm": -0.06702,
+   "mtm": -0.07387,
    "days_left": 7,
    "regime": "storm-down"
   },
@@ -236,7 +212,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 180.59,
-   "mtm": -0.08545,
+   "mtm": -0.08246,
    "days_left": 8,
    "regime": "storm-down"
   },
@@ -248,7 +224,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 43.97,
-   "mtm": -0.02679,
+   "mtm": 0.00619,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -260,7 +236,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 60.56,
-   "mtm": -0.04031,
+   "mtm": -0.02281,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -272,7 +248,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 334.14,
-   "mtm": -0.0723,
+   "mtm": -0.0363,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -284,7 +260,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 88.27,
-   "mtm": -0.02862,
+   "mtm": -0.00064,
    "days_left": 8,
    "regime": "storm-down"
   },
@@ -296,7 +272,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 195.27,
-   "mtm": -0.05311,
+   "mtm": -0.0191,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -308,7 +284,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 3.58,
-   "mtm": -0.09136,
+   "mtm": -0.08021,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -320,7 +296,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 105.44,
-   "mtm": 0.01175,
+   "mtm": 0.02996,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -332,7 +308,7 @@
    "entry_date": "2026-12-08",
    "entry_t": 20795,
    "entry_px": 660.62,
-   "mtm": 0.00392,
+   "mtm": 0.02417,
    "days_left": 9,
    "regime": "storm-down"
   },
@@ -344,20 +320,8 @@
    "entry_date": "2026-12-08",
    "entry_t": 20795,
    "entry_px": 437.3,
-   "mtm": -0.04042,
+   "mtm": -0.0441,
    "days_left": 4,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "SHORT_EXT",
-   "ticker": "U",
-   "side": -1,
-   "hold": 5,
-   "entry_date": "2026-12-09",
-   "entry_t": 20796,
-   "entry_px": 54.17,
-   "mtm": 0.15473,
-   "days_left": 0,
    "regime": "storm-down"
   },
   {
@@ -368,7 +332,7 @@
    "entry_date": "2026-12-09",
    "entry_t": 20796,
    "entry_px": 208.1,
-   "mtm": -0.04539,
+   "mtm": -0.03477,
    "days_left": 5,
    "regime": "storm-down"
   },
@@ -380,7 +344,7 @@
    "entry_date": "2026-12-10",
    "entry_t": 20797,
    "entry_px": 385.31,
-   "mtm": -0.02235,
+   "mtm": 0.01349,
    "days_left": 6,
    "regime": "storm-down"
   },
@@ -392,7 +356,7 @@
    "entry_date": "2026-12-10",
    "entry_t": 20797,
    "entry_px": 103.36,
-   "mtm": 0.03428,
+   "mtm": 0.0634,
    "days_left": 6,
    "regime": "storm-down"
   },
@@ -404,7 +368,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 659.14,
-   "mtm": 0.00618,
+   "mtm": 0.02648,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -416,7 +380,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 59.41,
-   "mtm": -0.01092,
+   "mtm": 0.0012,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -428,7 +392,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 49.65,
-   "mtm": -0.08196,
+   "mtm": -0.06706,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -440,7 +404,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 19.58,
-   "mtm": -0.04797,
+   "mtm": -0.03009,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -452,7 +416,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 148.35,
-   "mtm": 0.02638,
+   "mtm": 0.05772,
    "days_left": 8,
    "regime": "storm-down"
   },
@@ -464,7 +428,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 151.17,
-   "mtm": -0.02092,
+   "mtm": -0.00663,
    "days_left": 8,
    "regime": "storm-down"
   },
@@ -476,7 +440,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 151.17,
-   "mtm": -0.02092,
+   "mtm": -0.00663,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -488,7 +452,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 82.25,
-   "mtm": 0.06317,
+   "mtm": 0.11666,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -500,7 +464,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 63.94,
-   "mtm": -0.01263,
+   "mtm": 0.00832,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -512,7 +476,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 90.3,
-   "mtm": -0.05848,
+   "mtm": -0.04331,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -524,7 +488,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 2.36,
-   "mtm": -0.04781,
+   "mtm": -0.01047,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -536,7 +500,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 4.445,
-   "mtm": -0.01775,
+   "mtm": -0.00762,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -548,7 +512,7 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 3.32,
-   "mtm": -0.02004,
+   "mtm": -0.00802,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -560,8 +524,32 @@
    "entry_date": "2026-12-15",
    "entry_t": 20802,
    "entry_px": 72.99,
-   "mtm": 0.00951,
+   "mtm": 0.00937,
    "days_left": 2,
+   "regime": "storm-down"
+  },
+  {
+   "strategy": "STORM_DIP",
+   "ticker": "HEI",
+   "side": 1,
+   "hold": 3,
+   "entry_date": "2026-12-16",
+   "entry_t": 20803,
+   "entry_px": 336.16,
+   "mtm": 0.0,
+   "days_left": 3,
+   "regime": "storm-down"
+  },
+  {
+   "strategy": "STORM_DIP",
+   "ticker": "RKLB",
+   "side": 1,
+   "hold": 3,
+   "entry_date": "2026-12-16",
+   "entry_t": 20803,
+   "entry_px": 53.79,
+   "mtm": 0.0,
+   "days_left": 3,
    "regime": "storm-down"
   }
  ]
