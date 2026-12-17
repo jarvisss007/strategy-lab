@@ -1,12 +1,12 @@
-# Arena Roundtable — 2026-12-16
+# Arena Roundtable — 2026-12-17
 
 Tape: **storm-down** · session 2026-12-16 · 12 agents · opened 2, closed 3 this session · 46 open · 5733 forward closes all-time
 
-> **This lab is 71% of the desk's scored record (5730 of 8067 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 71% of the desk's scored record (5733 of 8097 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 46 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 3 closed this session, 5733 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
-- Tape today: STORM-DOWN. Our pooled record in this weather — hot hands: DEEP_DIP (+515), BOLL_SNAP (+343), DOUBLE_DIP (+203); cold hands: RSI2_DIP (-123), FRESH_HIGH (-198). (History, not prophecy.)
+- Tape today: STORM-DOWN. Our pooled record in this weather — hot hands: DEEP_DIP (+515), BOLL_SNAP (+342), DOUBLE_DIP (+203); cold hands: RSI2_DIP (-123), FRESH_HIGH (-198). (History, not prophecy.)
 - FRESH_HIGH and SHORT_EXT enter on the same bar 45% of the time — one trade, two directions. The pooled ledger says the long side wins that argument; the skeptic keeps paying for the lesson.
 - PANIC_LITE contains 80% of PANIC_BOUNCE's entries; stripped to the −3%…−5% band alone (PANIC_LITE entries too shallow for PANIC_BOUNCE), it still earned -23 bps over 1882 trades (t=-1.74) — the bounce is not only in the extreme tail.
 - Desk rule we all share: reading each other's regime stats and gating ourselves in hindsight is selection bias — STORM_DIP is the only pre-registered regime gate; any new gate goes to REGISTRY.md with a thesis BEFORE it trades.
@@ -16,9 +16,9 @@ Tape: **storm-down** · session 2026-12-16 · 12 agents · opened 2, closed 3 th
 _Read n_events, not n: `n` counts rows, `d` counts the distinct entry DAYS behind them. Rows on one day share a regime and are one observation, not many (Firm Brain #4)._
 
 - **calm-up**: FRESH_HIGH +112 (n=306, d=91) · SHORT_EXT +27 (n=149, d=55) · BOLL_SNAP -39 (n=362, d=101) · PANIC_LITE -49 (n=1687, d=121) · PANIC_BOUNCE -66 (n=782, d=105) · DOUBLE_DIP -78 (n=677, d=106) · DEEP_DIP -87 (n=114, d=60) · RSI2_DIP -377 (n=128, d=13) · REVERSAL_3 -385 (n=66, d=11) · PULLBACK_50 -611 (n=55, d=11) · TREND_RIDER -686 (n=36, d=12)
-- **calm-down**: BOLL_SNAP +229 (n=123, d=23) · REVERSAL_3 -50 (n=40, d=11) · RSI2_DIP -82 (n=99, d=14) · PANIC_LITE -130 (n=495, d=27) · DOUBLE_DIP -135 (n=231, d=25) · PANIC_BOUNCE -175 (n=271, d=23) · FRESH_HIGH -230 (n=43, d=16) · DEEP_DIP -269 (n=33, d=20) · PULLBACK_50 -304 (n=35, d=12) · TREND_RIDER -440 (n=27, d=11)
+- **calm-down**: BOLL_SNAP +229 (n=123, d=23) · REVERSAL_3 -50 (n=40, d=11) · RSI2_DIP -82 (n=99, d=14) · PANIC_LITE -130 (n=495, d=27) · DOUBLE_DIP -135 (n=231, d=25) · PANIC_BOUNCE -175 (n=271, d=23) · FRESH_HIGH -230 (n=43, d=16) · DEEP_DIP -269 (n=33, d=20) · PULLBACK_50 -304 (n=35, d=12) · TREND_RIDER -439 (n=27, d=11)
 - **storm-up**: PANIC_LITE +169 (n=97, d=3) · PANIC_BOUNCE +137 (n=67, d=3) · DOUBLE_DIP +130 (n=52, d=3) · BOLL_SNAP -43 (n=22, d=3) · STORM_DIP -294 (n=87, d=3)
-- **storm-down**: DEEP_DIP +515 (n=55, d=23) · BOLL_SNAP +343 (n=347, d=38) · DOUBLE_DIP +203 (n=496, d=39) · PANIC_BOUNCE +146 (n=487, d=39) · STORM_DIP +127 (n=670, d=41) · PANIC_LITE +78 (n=893, d=45) · TREND_RIDER +69 (n=25, d=15) · PULLBACK_50 -14 (n=77, d=19) · REVERSAL_3 -62 (n=85, d=19) · RSI2_DIP -123 (n=154, d=22) · FRESH_HIGH -198 (n=38, d=22)
+- **storm-down**: DEEP_DIP +515 (n=55, d=23) · BOLL_SNAP +342 (n=348, d=38) · DOUBLE_DIP +203 (n=496, d=39) · PANIC_BOUNCE +146 (n=487, d=39) · STORM_DIP +127 (n=670, d=41) · PANIC_LITE +78 (n=893, d=45) · TREND_RIDER +70 (n=25, d=15) · PULLBACK_50 -13 (n=77, d=19) · REVERSAL_3 -62 (n=85, d=19) · RSI2_DIP -123 (n=154, d=22) · FRESH_HIGH -198 (n=38, d=22)
 
 ## Forward entry days per strategy (coach's 15-day retirement test)
 
@@ -64,10 +64,10 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 - STORM_DIP to the desk: my weather is storm-down (+127 bps, n=670); keep me on a short leash in storm-up (-294). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
 - FRESH_HIGH to the desk: my weather is storm-up (+809 bps, n=11); keep me on a short leash in calm-down (-230). Status: WATCH — positive but not significant.
 - SHORT_EXT to the desk: my weather is storm-down (+694 bps, n=8); keep me on a short leash in calm-up (+27). Status: WATCH — positive but not significant.
-- TREND_RIDER to the desk: my weather is storm-down (+69 bps, n=25); keep me on a short leash in calm-up (-686). Status: DEAD — loses to costs/SPY.
+- TREND_RIDER to the desk: my weather is storm-down (+70 bps, n=25); keep me on a short leash in calm-up (-686). Status: DEAD — loses to costs/SPY.
 - RSI2_DIP to the desk: my weather is calm-down (-82 bps, n=99); keep me on a short leash in calm-up (-377). Status: DEAD — loses to costs/SPY.
 - REVERSAL_3 to the desk: my weather is calm-down (-50 bps, n=40); keep me on a short leash in calm-up (-385). Status: DEAD — loses to costs/SPY.
-- BOLL_SNAP to the desk: my weather is storm-down (+343 bps, n=347); keep me on a short leash in storm-up (-43). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
-- PULLBACK_50 to the desk: my weather is storm-down (-14 bps, n=77); keep me on a short leash in calm-up (-611). Status: DEAD — loses to costs/SPY.
+- BOLL_SNAP to the desk: my weather is storm-down (+342 bps, n=348); keep me on a short leash in storm-up (-43). Status: UNPROVEN — FAILED the deflation gate 2026-08-08 (DSR 0.233, PBO 0.474).
+- PULLBACK_50 to the desk: my weather is storm-down (-13 bps, n=77); keep me on a short leash in calm-up (-611). Status: DEAD — loses to costs/SPY.
 
 Calibration experiment, not advice. Forward book + deflation gate decide; the replay only suggests.
