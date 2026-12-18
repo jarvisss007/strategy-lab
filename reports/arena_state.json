@@ -2,37 +2,13 @@
  "open": [
   {
    "strategy": "TREND_RIDER",
-   "ticker": "PANW",
-   "side": 1,
-   "hold": 15,
-   "entry_date": "2026-11-27",
-   "entry_t": 20784,
-   "entry_px": 366.76,
-   "mtm": 0.36647,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "TREND_RIDER",
-   "ticker": "QCOM",
-   "side": 1,
-   "hold": 15,
-   "entry_date": "2026-11-27",
-   "entry_t": 20784,
-   "entry_px": 179.27,
-   "mtm": -0.06754,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "TREND_RIDER",
    "ticker": "AMZN",
    "side": 1,
    "hold": 15,
    "entry_date": "2026-11-30",
    "entry_t": 20787,
    "entry_px": 258.74,
-   "mtm": 0.02544,
+   "mtm": 0.0198,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -44,7 +20,7 @@
    "entry_date": "2026-11-30",
    "entry_t": 20787,
    "entry_px": 412.92,
-   "mtm": 0.03624,
+   "mtm": 0.0436,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -56,7 +32,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 295.0,
-   "mtm": -0.00925,
+   "mtm": 0.01461,
    "days_left": 2,
    "regime": "calm-down"
   },
@@ -68,7 +44,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 79.51,
-   "mtm": -0.08086,
+   "mtm": -0.07319,
    "days_left": 2,
    "regime": "calm-down"
   },
@@ -80,7 +56,7 @@
    "entry_date": "2026-12-01",
    "entry_t": 20788,
    "entry_px": 227.22,
-   "mtm": -0.07154,
+   "mtm": -0.06515,
    "days_left": 2,
    "regime": "calm-down"
   },
@@ -92,7 +68,7 @@
    "entry_date": "2026-12-02",
    "entry_t": 20789,
    "entry_px": 183.84,
-   "mtm": 0.11555,
+   "mtm": 0.10907,
    "days_left": 3,
    "regime": "calm-down"
   },
@@ -104,7 +80,7 @@
    "entry_date": "2026-12-02",
    "entry_t": 20789,
    "entry_px": 41.27,
-   "mtm": 0.07699,
+   "mtm": 0.04961,
    "days_left": 3,
    "regime": "calm-down"
   },
@@ -116,7 +92,7 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 271.62,
-   "mtm": -0.03642,
+   "mtm": -0.06267,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -128,21 +104,9 @@
    "entry_date": "2026-12-03",
    "entry_t": 20790,
    "entry_px": 109.06,
-   "mtm": 0.19624,
+   "mtm": 0.1989,
    "days_left": 4,
    "regime": "calm-down"
-  },
-  {
-   "strategy": "FRESH_HIGH",
-   "ticker": "MO",
-   "side": 1,
-   "hold": 10,
-   "entry_date": "2026-12-04",
-   "entry_t": 20791,
-   "entry_px": 79.28,
-   "mtm": -0.03555,
-   "days_left": 0,
-   "regime": "storm-down"
   },
   {
    "strategy": "TREND_RIDER",
@@ -152,7 +116,7 @@
    "entry_date": "2026-12-04",
    "entry_t": 20791,
    "entry_px": 144.56,
-   "mtm": -0.05291,
+   "mtm": -0.06031,
    "days_left": 5,
    "regime": "storm-down"
   },
@@ -164,7 +128,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 180.59,
-   "mtm": -0.04829,
+   "mtm": -0.05139,
    "days_left": 6,
    "regime": "storm-down"
   },
@@ -176,7 +140,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 43.97,
-   "mtm": 0.08692,
+   "mtm": 0.09693,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -188,7 +152,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 60.56,
-   "mtm": 0.04473,
+   "mtm": 0.06322,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -200,7 +164,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 334.14,
-   "mtm": 0.04983,
+   "mtm": 0.05818,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -212,7 +176,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 88.27,
-   "mtm": 0.03097,
+   "mtm": 0.03584,
    "days_left": 6,
    "regime": "storm-down"
   },
@@ -224,7 +188,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 195.27,
-   "mtm": 0.08071,
+   "mtm": 0.08813,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -236,7 +200,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 3.58,
-   "mtm": -0.05088,
+   "mtm": -0.04949,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -248,7 +212,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 105.44,
-   "mtm": 0.04039,
+   "mtm": 0.04808,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -260,7 +224,7 @@
    "entry_date": "2026-12-08",
    "entry_t": 20795,
    "entry_px": 660.62,
-   "mtm": 0.07945,
+   "mtm": 0.07647,
    "days_left": 7,
    "regime": "storm-down"
   },
@@ -272,7 +236,7 @@
    "entry_date": "2026-12-08",
    "entry_t": 20795,
    "entry_px": 437.3,
-   "mtm": -0.01661,
+   "mtm": -0.02279,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -284,7 +248,7 @@
    "entry_date": "2026-12-09",
    "entry_t": 20796,
    "entry_px": 208.1,
-   "mtm": -0.02151,
+   "mtm": -0.01646,
    "days_left": 3,
    "regime": "storm-down"
   },
@@ -296,7 +260,7 @@
    "entry_date": "2026-12-10",
    "entry_t": 20797,
    "entry_px": 385.31,
-   "mtm": 0.1102,
+   "mtm": 0.14204,
    "days_left": 4,
    "regime": "storm-down"
   },
@@ -308,7 +272,7 @@
    "entry_date": "2026-12-10",
    "entry_t": 20797,
    "entry_px": 103.36,
-   "mtm": 0.10965,
+   "mtm": 0.11729,
    "days_left": 4,
    "regime": "storm-down"
   },
@@ -320,7 +284,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 148.35,
-   "mtm": 0.12722,
+   "mtm": 0.13619,
    "days_left": 6,
    "regime": "storm-down"
   },
@@ -332,92 +296,8 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 151.17,
-   "mtm": 0.02446,
+   "mtm": 0.0322,
    "days_left": 6,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "SNDK",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 82.25,
-   "mtm": 0.07302,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "HOOD",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 63.94,
-   "mtm": 0.13532,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "COIN",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 90.3,
-   "mtm": 0.02624,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "SOUN",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 2.36,
-   "mtm": 0.13711,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "MBLY",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 4.445,
-   "mtm": 0.04074,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "JBLU",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 3.32,
-   "mtm": 0.0236,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "STORM_DIP",
-   "ticker": "DECK",
-   "side": 1,
-   "hold": 3,
-   "entry_date": "2026-12-15",
-   "entry_t": 20802,
-   "entry_px": 72.99,
-   "mtm": 0.04486,
-   "days_left": 0,
    "regime": "storm-down"
   },
   {
@@ -428,7 +308,7 @@
    "entry_date": "2026-12-16",
    "entry_t": 20803,
    "entry_px": 336.16,
-   "mtm": 0.02962,
+   "mtm": 0.03507,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -440,7 +320,7 @@
    "entry_date": "2026-12-16",
    "entry_t": 20803,
    "entry_px": 53.79,
-   "mtm": 0.05991,
+   "mtm": 0.11215,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -452,7 +332,7 @@
    "entry_date": "2026-12-17",
    "entry_t": 20804,
    "entry_px": 219.71,
-   "mtm": 0.01916,
+   "mtm": 0.02754,
    "days_left": 9,
    "regime": "storm-down"
   },
@@ -464,9 +344,45 @@
    "entry_date": "2026-12-17",
    "entry_t": 20804,
    "entry_px": 1.87,
-   "mtm": 0.0595,
+   "mtm": 0.06752,
    "days_left": 2,
    "regime": "storm-down"
+  },
+  {
+   "strategy": "FRESH_HIGH",
+   "ticker": "PANW",
+   "side": 1,
+   "hold": 10,
+   "entry_date": "2026-12-18",
+   "entry_t": 20805,
+   "entry_px": 487.45,
+   "mtm": 0.0,
+   "days_left": 10,
+   "regime": "calm-down"
+  },
+  {
+   "strategy": "SHORT_EXT",
+   "ticker": "PANW",
+   "side": -1,
+   "hold": 5,
+   "entry_date": "2026-12-18",
+   "entry_t": 20805,
+   "entry_px": 487.45,
+   "mtm": 0.0,
+   "days_left": 5,
+   "regime": "calm-down"
+  },
+  {
+   "strategy": "FRESH_HIGH",
+   "ticker": "CSCO",
+   "side": 1,
+   "hold": 10,
+   "entry_date": "2026-12-18",
+   "entry_t": 20805,
+   "entry_px": 130.97,
+   "mtm": 0.0,
+   "days_left": 10,
+   "regime": "calm-down"
   }
  ]
 }
