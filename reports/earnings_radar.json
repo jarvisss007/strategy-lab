@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14 06:32 PST",
+ "built": "2026-12-20 10:50 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -7018,31 +7018,19 @@
    }
   }
  },
- "upcoming_universe": [
-  {
-   "date": "2026-12-14",
-   "ticker": "ORCL",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-15",
-   "ticker": "HEI",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-17",
-   "ticker": "MU",
-   "when": "time-after-hours"
-  },
-  {
-   "date": "2026-12-17",
-   "ticker": "NKE",
-   "when": "time-after-hours"
-  }
- ],
- "upcoming_all_count": 122,
- "calendar_status": "ok",
- "calendar_days_ok": 9,
- "calendar_days_err": 0,
- "calendar_days_failed": []
+ "upcoming_universe": [],
+ "upcoming_all_count": 0,
+ "calendar_status": "failed",
+ "calendar_days_ok": 0,
+ "calendar_days_err": 8,
+ "calendar_days_failed": [
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31"
+ ]
 }
