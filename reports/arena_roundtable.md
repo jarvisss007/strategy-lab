@@ -1,8 +1,8 @@
-# Arena Roundtable — 2026-12-21
+# Arena Roundtable — 2026-12-22
 
 Tape: **calm-down** · session 2026-12-21 · 12 agents · opened 0, closed 10 this session · 22 open · 5762 forward closes all-time
 
-> **This lab is 71% of the desk's scored record (5752 of 8150 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 70% of the desk's scored record (5762 of 8217 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 22 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 10 closed this session, 5762 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
