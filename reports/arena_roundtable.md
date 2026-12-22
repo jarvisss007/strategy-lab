@@ -1,4 +1,4 @@
-# Arena Roundtable — 2026-12-20
+# Arena Roundtable — 2026-12-21
 
 Tape: **calm-down** · session 2026-12-18 · 12 agents · opened 3, closed 10 this session · 32 open · 5752 forward closes all-time
 
@@ -53,7 +53,7 @@ _Rows that share an entry date share one tape (Firm Brain #4). S17: each entry d
 - REVERSAL_3: per-entry-day mean -28 bps over 82 entry days (row mean -51, n=501) · win rate per entry day 40% (row hit 44%)
 - BOLL_SNAP: per-entry-day mean -57 bps over 80 entry days (row mean +82, n=453) · win rate per entry day 44% (row hit 51%)
 - PULLBACK_50: per-entry-day mean -88 bps over 86 entry days (row mean -77, n=368) · win rate per entry day 48% (row hit 46%)
-- Exits on copied/zero-volume bars: **0** of 5589 forward exits tested; 163 exit(s) have no bar in data/open, close and volume.csv to test, counted untested, not clean
+- Exits on copied/zero-volume bars: **0** of 0 forward exits tested; 5752 exit(s) have no bar in data/open, close and volume.csv to test, counted untested, not clean
 
 ## Notes to the desk
 
