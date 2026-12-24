@@ -1,21 +1,18 @@
 {
  "start": "2026-08-18",
- "last_run": "2026-12-23",
+ "last_run": "2026-12-24",
  "last_regime": "calm-down",
- "nav_base": 42.6671,
+ "nav_base": 43.0748,
  "arms": {
   "REGIME_EXIT": {
-   "nav": 41.0201,
+   "nav": 41.2553,
    "weights": {
-    "TREND_RIDER|PLTR|2026-12-02": 0.0,
-    "TREND_RIDER|IOT|2026-12-02": 0.0,
     "TREND_RIDER|CRWD|2026-12-03": 0.0,
     "TREND_RIDER|CSCO|2026-12-03": 0.0,
     "TREND_RIDER|MRK|2026-12-04": 0.0,
     "TREND_RIDER|DASH|2026-12-07": 0.0,
     "TREND_RIDER|NMM|2026-12-07": 0.0,
     "TREND_RIDER|META|2026-12-08": 0.0,
-    "DEEP_DIP|ADBE|2026-12-09": 0.0,
     "DEEP_DIP|AXON|2026-12-10": 0.0,
     "DEEP_DIP|Q|2026-12-10": 0.0,
     "DEEP_DIP|QCOM|2026-12-14": 0.0,
@@ -25,21 +22,19 @@
     "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 0.0,
     "DEEP_DIP|DELL|2026-12-22": 1.0,
-    "DEEP_DIP|BE|2026-12-22": 1.0
+    "DEEP_DIP|BE|2026-12-22": 1.0,
+    "FRESH_HIGH|V|2026-12-23": 1.0
    }
   },
   "STOP_ONLY": {
-   "nav": 40.2796,
+   "nav": 40.5888,
    "weights": {
-    "TREND_RIDER|PLTR|2026-12-02": 1.0,
-    "TREND_RIDER|IOT|2026-12-02": 1.0,
     "TREND_RIDER|CRWD|2026-12-03": 0.0,
     "TREND_RIDER|CSCO|2026-12-03": 1.0,
     "TREND_RIDER|MRK|2026-12-04": 0.0,
     "TREND_RIDER|DASH|2026-12-07": 0.0,
     "TREND_RIDER|NMM|2026-12-07": 0.0,
     "TREND_RIDER|META|2026-12-08": 1.0,
-    "DEEP_DIP|ADBE|2026-12-09": 1.0,
     "DEEP_DIP|AXON|2026-12-10": 1.0,
     "DEEP_DIP|Q|2026-12-10": 1.0,
     "DEEP_DIP|QCOM|2026-12-14": 1.0,
@@ -49,21 +44,19 @@
     "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 1.0,
     "DEEP_DIP|DELL|2026-12-22": 1.0,
-    "DEEP_DIP|BE|2026-12-22": 1.0
+    "DEEP_DIP|BE|2026-12-22": 1.0,
+    "FRESH_HIGH|V|2026-12-23": 1.0
    }
   },
   "TAKE_PROFIT": {
-   "nav": 43.1192,
+   "nav": 43.5404,
    "weights": {
-    "TREND_RIDER|PLTR|2026-12-02": 0.0,
-    "TREND_RIDER|IOT|2026-12-02": 1.0,
     "TREND_RIDER|CRWD|2026-12-03": 1.0,
     "TREND_RIDER|CSCO|2026-12-03": 0.0,
     "TREND_RIDER|MRK|2026-12-04": 1.0,
     "TREND_RIDER|DASH|2026-12-07": 1.0,
     "TREND_RIDER|NMM|2026-12-07": 1.0,
     "TREND_RIDER|META|2026-12-08": 0.0,
-    "DEEP_DIP|ADBE|2026-12-09": 1.0,
     "DEEP_DIP|AXON|2026-12-10": 0.0,
     "DEEP_DIP|Q|2026-12-10": 0.0,
     "DEEP_DIP|QCOM|2026-12-14": 0.0,
@@ -73,10 +66,11 @@
     "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 1.0,
     "DEEP_DIP|DELL|2026-12-22": 1.0,
-    "DEEP_DIP|BE|2026-12-22": 1.0
+    "DEEP_DIP|BE|2026-12-22": 1.0,
+    "FRESH_HIGH|V|2026-12-23": 1.0
    }
   }
  },
- "last_session": "2026-12-22",
+ "last_session": "2026-12-23",
  "restated": "ROT-001 replay through 2026-09-09 (2026-09-10 repair of the re-compounded overlay book)"
 }

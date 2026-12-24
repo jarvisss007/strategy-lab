@@ -1,11 +1,11 @@
 {
- "checked": 11592,
- "unverifiable": 16,
+ "checked": 11602,
+ "unverifiable": 9,
  "mismatched": 0,
  "tolerance_pct": 2.0,
  "disclosed_divergences": 178,
  "zero_hold_mispriced": 0,
  "zero_hold_rows": [],
  "rows": [],
- "generated": "2026-12-23 13:11 PT"
+ "generated": "2026-12-24 06:02 PT"
 }
