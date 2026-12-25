@@ -1,8 +1,8 @@
-# Arena Roundtable — 2026-12-24
+# Arena Roundtable — 2026-12-25
 
 Tape: **calm-up** · session 2026-12-24 · 12 agents · opened 2, closed 4 this session · 15 open · 5774 forward closes all-time
 
-> **This lab is 70% of the desk's scored record (5770 of 8248 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 70% of the desk's scored record (5774 of 8288 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 15 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 4 closed this session, 5774 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
@@ -16,7 +16,7 @@ Tape: **calm-up** · session 2026-12-24 · 12 agents · opened 2, closed 4 this 
 _Read n_events, not n: `n` counts rows, `d` counts the distinct entry DAYS behind them. Rows on one day share a regime and are one observation, not many (Firm Brain #4)._
 
 - **calm-up**: FRESH_HIGH +117 (n=307, d=92) · SHORT_EXT +31 (n=141, d=56) · BOLL_SNAP -39 (n=362, d=101) · PANIC_LITE -49 (n=1687, d=121) · PANIC_BOUNCE -66 (n=782, d=105) · DOUBLE_DIP -78 (n=677, d=106) · DEEP_DIP -136 (n=112, d=61) · RSI2_DIP -380 (n=73, d=7) · REVERSAL_3 -484 (n=39, d=4) · PULLBACK_50 -501 (n=26, d=5) · TREND_RIDER -752 (n=25, d=7)
-- **calm-down**: BOLL_SNAP +230 (n=124, d=24) · REVERSAL_3 -28 (n=43, d=14) · RSI2_DIP -65 (n=107, d=17) · TREND_RIDER -66 (n=33, d=14) · DOUBLE_DIP -110 (n=258, d=28) · PANIC_LITE -126 (n=543, d=31) · PANIC_BOUNCE -156 (n=300, d=26) · FRESH_HIGH -196 (n=46, d=18) · DEEP_DIP -199 (n=35, d=21) · PULLBACK_50 -322 (n=36, d=12)
+- **calm-down**: BOLL_SNAP +230 (n=124, d=24) · REVERSAL_3 -28 (n=43, d=14) · TREND_RIDER -62 (n=34, d=14) · RSI2_DIP -65 (n=107, d=17) · DOUBLE_DIP -110 (n=258, d=28) · PANIC_LITE -126 (n=543, d=31) · PANIC_BOUNCE -156 (n=300, d=26) · FRESH_HIGH -196 (n=46, d=18) · DEEP_DIP -199 (n=35, d=21) · PULLBACK_50 -322 (n=36, d=12)
 - **storm-up**: PANIC_LITE +169 (n=97, d=3) · PANIC_BOUNCE +137 (n=67, d=3) · DOUBLE_DIP +130 (n=52, d=3) · BOLL_SNAP -43 (n=22, d=3) · STORM_DIP -294 (n=87, d=3)
 - **storm-down**: DEEP_DIP +617 (n=54, d=22) · BOLL_SNAP +375 (n=315, d=33) · TREND_RIDER +352 (n=32, d=17) · DOUBLE_DIP +209 (n=452, d=35) · PANIC_BOUNCE +143 (n=458, d=36) · STORM_DIP +125 (n=624, d=37) · PANIC_LITE +96 (n=817, d=41) · PULLBACK_50 +87 (n=79, d=20) · REVERSAL_3 -33 (n=95, d=21) · RSI2_DIP -78 (n=165, d=24) · FRESH_HIGH -131 (n=32, d=20)
 

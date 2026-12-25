@@ -1,23 +1,23 @@
 {
  "start": "2026-08-17",
- "nav_base": 41.6249,
- "nav_rot": 51.3471,
+ "nav_base": 41.9748,
+ "nav_rot": 51.7156,
  "weights": {
-  "TREND_RIDER|CSCO|2026-12-03": 32.1977,
-  "TREND_RIDER|META|2026-12-08": 6.65,
-  "DEEP_DIP|AXON|2026-12-10": 8.2207,
-  "DEEP_DIP|Q|2026-12-10": 10.9513,
-  "DEEP_DIP|QCOM|2026-12-14": 10.5206,
-  "DEEP_DIP|BA|2026-12-14": 1.0,
+  "TREND_RIDER|META|2026-12-08": 7.3141,
+  "DEEP_DIP|QCOM|2026-12-14": 11.1847,
+  "DEEP_DIP|BA|2026-12-14": 1.6641,
   "TREND_RIDER|NMM|2026-12-07": 1.0,
   "FRESH_HIGH|ANET|2026-12-17": 1.0,
   "FRESH_HIGH|PANW|2026-12-18": 1.0,
   "FRESH_HIGH|CSCO|2026-12-18": 1.0,
   "DEEP_DIP|DELL|2026-12-22": 1.0,
   "DEEP_DIP|BE|2026-12-22": 1.0,
-  "FRESH_HIGH|V|2026-12-23": 1.0
+  "FRESH_HIGH|V|2026-12-23": 1.0,
+  "TREND_RIDER|DASH|2026-12-07": 1.0,
+  "FRESH_HIGH|SHOP|2026-12-24": 1.0,
+  "SHORT_EXT|ANET|2026-12-24": 1.0
  },
- "last_run": "2026-12-24",
- "last_session": "2026-12-23",
+ "last_run": "2026-12-25",
+ "last_session": "2026-12-24",
  "restated": "ROT-001 2026-09-08: re-based to the session-only replay at 2026-09-04"
 }
