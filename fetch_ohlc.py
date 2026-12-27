@@ -6,7 +6,7 @@ Writes data/open.csv and data/close.csv. Run: /opt/anaconda3/bin/python fetch_oh
 import csv, io, json, os, time, urllib.request
 from datetime import datetime, timezone
 
-from panel_guard import report, trim_incomplete_tail
+from panel_guard import refuse_thin_fetch, report, trim_incomplete_tail
 from atomicio import atomic_write_text   # BOOK-001: never truncate a shared panel in place
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +64,7 @@ def main():
     # carry a date only the overnight futures have traded (see panel_guard.py).
     dates, dropped = trim_incomplete_tail(dates, closes, ok)
     report(dropped)
+    refuse_thin_fetch(ok, tick, dates, "data/open.csv and data/close.csv")   # an outage must not replace the panels with a header
     for name, panel in (("open", opens), ("close", closes)):
         # SWEEP-003 / BOOK-001: data/open.csv and data/close.csv are read by every lab's backtest; write beside and replace, never truncate in place (same bytes as before).
         buf = io.StringIO()

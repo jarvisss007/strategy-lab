@@ -4,7 +4,7 @@ Writes data/volume.csv. Run: /opt/anaconda3/bin/python fetch_volume.py"""
 import csv, io, json, os, time, urllib.request
 from datetime import datetime, timezone
 
-from panel_guard import report, trim_incomplete_tail
+from panel_guard import refuse_thin_fetch, report, trim_incomplete_tail
 from atomicio import atomic_write_text   # BOOK-001: never truncate a shared panel in place
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +39,8 @@ def fetch(sym, retries=3):
 
 def main():
     vol, ok = {}, []
-    for s in universe():
+    tick = universe()
+    for s in tick:
         d = fetch(s)
         if d and len(d) > 200:
             vol[s] = d; ok.append(s)
@@ -47,6 +48,7 @@ def main():
     dates = sorted({dt for d in vol.values() for dt in d})
     dates, dropped = trim_incomplete_tail(dates, vol, ok)   # see panel_guard.py
     report(dropped)
+    refuse_thin_fetch(ok, tick, dates, "data/volume.csv")   # an outage must not replace the panel with a header
     # SWEEP-003 / BOOK-001: data/volume.csv is read by the labs' backtests; write beside and replace, never truncate in place (same bytes as before).
     buf = io.StringIO()
     w = csv.writer(buf)

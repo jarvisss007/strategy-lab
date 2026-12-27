@@ -63,3 +63,29 @@ def report(dropped, min_coverage=MIN_COVERAGE):
     for day, present, n in dropped:
         print(f"  INCOMPLETE BAR dropped: {day} — only {present}/{n} tickers traded "
               f"(< {min_coverage:.0%}); session not finished at fetch time")
+
+
+class ThinFetch(SystemExit):
+    """Raised before any write when a fetch came back too thin to replace a good panel."""
+
+
+def refuse_thin_fetch(ok, universe, dates, what, min_coverage=MIN_COVERAGE):
+    """Abort BEFORE the write when the fetch cannot be a real panel.
+
+    Found 2026-12-26 by the research sentinel: on Mon 2026-12-21 the refresh ran
+    during a total network outage; fetch_ohlc.py and fetch_volume.py got 0 tickers,
+    wrote the header-only panel (atomically, so a complete write of nothing) and only
+    then crashed on dates[0]. open.csv, close.csv and volume.csv were 6 bytes for a
+    week. fetch_data.py has had this guard since 2026-08-03; these two did not.
+
+    ok        -- tickers actually fetched
+    universe  -- tickers asked for
+    dates     -- the date axis about to be written (after the tail trim)
+    what      -- file name(s) for the log line
+    Exits non-zero with a REFUSED line; the panel on disk is left exactly as it was.
+    """
+    n_ok, n_all = len(ok), len(universe)
+    if n_ok < min_coverage * n_all or not dates:
+        print(f"REFUSED: fetched {n_ok}/{n_all} tickers, {len(dates)} dates (need >= {min_coverage:.0%} and at least one date). "
+              f"Nothing written; {what} left exactly as it was.")
+        raise ThinFetch(1)
