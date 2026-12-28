@@ -1,5 +1,5 @@
 {
- "built": "2026-12-28 01:16 PST",
+ "built": "2026-12-28 04:41 PST",
  "gap_threshold": 0.04,
  "vol_threshold": 2.0,
  "event_study": {
@@ -861,7 +861,7 @@
     "same_day_oc": 1.68,
     "oc_hit": 80.0,
     "drift_5d": -2.57,
-    "drift_21d": -7.57
+    "drift_21d": -7.58
    },
    "down": {
     "n": 24,
@@ -1928,7 +1928,7 @@
     "avg_gap": -9.06,
     "same_day_oc": -0.09,
     "oc_hit": 47.6,
-    "drift_5d": 4.05,
+    "drift_5d": 4.06,
     "drift_21d": 3.97
    },
    "peers": [
