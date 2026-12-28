@@ -2,25 +2,13 @@
  "open": [
   {
    "strategy": "TREND_RIDER",
-   "ticker": "MRK",
-   "side": 1,
-   "hold": 15,
-   "entry_date": "2026-12-04",
-   "entry_t": 20791,
-   "entry_px": 144.56,
-   "mtm": -0.04669,
-   "days_left": 0,
-   "regime": "storm-down"
-  },
-  {
-   "strategy": "TREND_RIDER",
    "ticker": "DASH",
    "side": 1,
    "hold": 15,
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 180.59,
-   "mtm": -0.03639,
+   "mtm": -0.03174,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -32,7 +20,7 @@
    "entry_date": "2026-12-07",
    "entry_t": 20794,
    "entry_px": 88.27,
-   "mtm": 0.07062,
+   "mtm": 0.07311,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -44,7 +32,7 @@
    "entry_date": "2026-12-08",
    "entry_t": 20795,
    "entry_px": 660.62,
-   "mtm": 0.09436,
+   "mtm": 0.10168,
    "days_left": 2,
    "regime": "storm-down"
   },
@@ -56,7 +44,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 148.35,
-   "mtm": 0.08765,
+   "mtm": 0.10626,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -68,7 +56,7 @@
    "entry_date": "2026-12-14",
    "entry_t": 20801,
    "entry_px": 151.17,
-   "mtm": 0.05846,
+   "mtm": 0.06792,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -80,7 +68,7 @@
    "entry_date": "2026-12-17",
    "entry_t": 20804,
    "entry_px": 219.71,
-   "mtm": 0.06026,
+   "mtm": 0.06618,
    "days_left": 4,
    "regime": "storm-down"
   },
@@ -92,20 +80,8 @@
    "entry_date": "2026-12-18",
    "entry_t": 20805,
    "entry_px": 487.45,
-   "mtm": 0.01755,
+   "mtm": 0.02397,
    "days_left": 5,
-   "regime": "calm-down"
-  },
-  {
-   "strategy": "SHORT_EXT",
-   "ticker": "PANW",
-   "side": -1,
-   "hold": 5,
-   "entry_date": "2026-12-18",
-   "entry_t": 20805,
-   "entry_px": 487.45,
-   "mtm": -0.02155,
-   "days_left": 0,
    "regime": "calm-down"
   },
   {
@@ -116,7 +92,7 @@
    "entry_date": "2026-12-18",
    "entry_t": 20805,
    "entry_px": 130.97,
-   "mtm": 0.00732,
+   "mtm": 0.00739,
    "days_left": 5,
    "regime": "calm-down"
   },
@@ -128,7 +104,7 @@
    "entry_date": "2026-12-22",
    "entry_t": 20809,
    "entry_px": 348.6,
-   "mtm": 0.0081,
+   "mtm": 0.0239,
    "days_left": 7,
    "regime": "calm-down"
   },
@@ -140,7 +116,7 @@
    "entry_date": "2026-12-22",
    "entry_t": 20809,
    "entry_px": 206.94,
-   "mtm": 0.00269,
+   "mtm": 0.03279,
    "days_left": 7,
    "regime": "calm-down"
   },
@@ -152,7 +128,7 @@
    "entry_date": "2026-12-23",
    "entry_t": 20810,
    "entry_px": 440.47,
-   "mtm": 0.01523,
+   "mtm": 0.01301,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -164,7 +140,7 @@
    "entry_date": "2026-12-24",
    "entry_t": 20811,
    "entry_px": 179.99,
-   "mtm": -0.03384,
+   "mtm": -0.02933,
    "days_left": 9,
    "regime": "calm-up"
   },
@@ -176,8 +152,32 @@
    "entry_date": "2026-12-24",
    "entry_t": 20811,
    "entry_px": 234.54,
-   "mtm": 0.0029,
+   "mtm": -0.00264,
    "days_left": 4,
+   "regime": "calm-up"
+  },
+  {
+   "strategy": "DEEP_DIP",
+   "ticker": "NFLX",
+   "side": 1,
+   "hold": 10,
+   "entry_date": "2026-12-28",
+   "entry_t": 20815,
+   "entry_px": 64.6,
+   "mtm": 0.0,
+   "days_left": 10,
+   "regime": "calm-up"
+  },
+  {
+   "strategy": "DEEP_DIP",
+   "ticker": "HOOD",
+   "side": 1,
+   "hold": 10,
+   "entry_date": "2026-12-28",
+   "entry_t": 20815,
+   "entry_px": 73.83,
+   "mtm": 0.0,
+   "days_left": 10,
    "regime": "calm-up"
   }
  ]

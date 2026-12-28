@@ -1,11 +1,11 @@
 {
- "built": "2026-12-28 06:10 PST",
+ "built": "2026-12-28 13:57 PST",
  "range": "15y",
  "n_tickers": 154,
  "n_dates": 3774,
- "start": "2011-12-27",
- "end": "2026-12-24",
- "settled_session": "2026-12-24",
+ "start": "2011-12-28",
+ "end": "2026-12-28",
+ "settled_session": "2026-12-28",
  "tickers": [
   "SPY",
   "MSFT",
