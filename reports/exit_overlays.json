@@ -1,13 +1,12 @@
 {
  "start": "2026-08-18",
- "last_run": "2026-12-25",
+ "last_run": "2026-12-29",
  "last_regime": "calm-up",
- "nav_base": 43.4369,
+ "nav_base": 43.0602,
  "arms": {
   "REGIME_EXIT": {
-   "nav": 41.3691,
+   "nav": 41.1507,
    "weights": {
-    "TREND_RIDER|MRK|2026-12-04": 0.0,
     "TREND_RIDER|DASH|2026-12-07": 0.0,
     "TREND_RIDER|NMM|2026-12-07": 0.0,
     "TREND_RIDER|META|2026-12-08": 0.0,
@@ -15,19 +14,19 @@
     "DEEP_DIP|BA|2026-12-14": 0.0,
     "FRESH_HIGH|ANET|2026-12-17": 0.0,
     "FRESH_HIGH|PANW|2026-12-18": 0.0,
-    "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 0.0,
     "DEEP_DIP|DELL|2026-12-22": 0.0,
     "DEEP_DIP|BE|2026-12-22": 0.0,
     "FRESH_HIGH|V|2026-12-23": 1.0,
     "FRESH_HIGH|SHOP|2026-12-24": 1.0,
-    "SHORT_EXT|ANET|2026-12-24": 1.0
+    "SHORT_EXT|ANET|2026-12-24": 1.0,
+    "DEEP_DIP|NFLX|2026-12-28": 1.0,
+    "DEEP_DIP|HOOD|2026-12-28": 1.0
    }
   },
   "STOP_ONLY": {
-   "nav": 40.8641,
+   "nav": 40.5133,
    "weights": {
-    "TREND_RIDER|MRK|2026-12-04": 0.0,
     "TREND_RIDER|DASH|2026-12-07": 0.0,
     "TREND_RIDER|NMM|2026-12-07": 0.0,
     "TREND_RIDER|META|2026-12-08": 1.0,
@@ -35,19 +34,19 @@
     "DEEP_DIP|BA|2026-12-14": 1.0,
     "FRESH_HIGH|ANET|2026-12-17": 1.0,
     "FRESH_HIGH|PANW|2026-12-18": 1.0,
-    "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 1.0,
     "DEEP_DIP|DELL|2026-12-22": 1.0,
     "DEEP_DIP|BE|2026-12-22": 1.0,
     "FRESH_HIGH|V|2026-12-23": 1.0,
     "FRESH_HIGH|SHOP|2026-12-24": 1.0,
-    "SHORT_EXT|ANET|2026-12-24": 1.0
+    "SHORT_EXT|ANET|2026-12-24": 1.0,
+    "DEEP_DIP|NFLX|2026-12-28": 1.0,
+    "DEEP_DIP|HOOD|2026-12-28": 1.0
    }
   },
   "TAKE_PROFIT": {
-   "nav": 43.868,
+   "nav": 43.5264,
    "weights": {
-    "TREND_RIDER|MRK|2026-12-04": 1.0,
     "TREND_RIDER|DASH|2026-12-07": 1.0,
     "TREND_RIDER|NMM|2026-12-07": 1.0,
     "TREND_RIDER|META|2026-12-08": 0.0,
@@ -55,16 +54,17 @@
     "DEEP_DIP|BA|2026-12-14": 1.0,
     "FRESH_HIGH|ANET|2026-12-17": 1.0,
     "FRESH_HIGH|PANW|2026-12-18": 1.0,
-    "SHORT_EXT|PANW|2026-12-18": 1.0,
     "FRESH_HIGH|CSCO|2026-12-18": 1.0,
     "DEEP_DIP|DELL|2026-12-22": 1.0,
     "DEEP_DIP|BE|2026-12-22": 1.0,
     "FRESH_HIGH|V|2026-12-23": 1.0,
     "FRESH_HIGH|SHOP|2026-12-24": 1.0,
-    "SHORT_EXT|ANET|2026-12-24": 1.0
+    "SHORT_EXT|ANET|2026-12-24": 1.0,
+    "DEEP_DIP|NFLX|2026-12-28": 1.0,
+    "DEEP_DIP|HOOD|2026-12-28": 1.0
    }
   }
  },
- "last_session": "2026-12-24",
+ "last_session": "2026-12-28",
  "restated": "ROT-001 replay through 2026-09-09 (2026-09-10 repair of the re-compounded overlay book)"
 }

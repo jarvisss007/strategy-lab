@@ -164,7 +164,7 @@
    "entry_date": "2026-12-28",
    "entry_t": 20815,
    "entry_px": 64.6,
-   "mtm": 0.0,
+   "mtm": -0.002,
    "days_left": 10,
    "regime": "calm-up"
   },
@@ -176,7 +176,7 @@
    "entry_date": "2026-12-28",
    "entry_t": 20815,
    "entry_px": 73.83,
-   "mtm": 0.0,
+   "mtm": -0.002,
    "days_left": 10,
    "regime": "calm-up"
   }
