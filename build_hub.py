@@ -45,6 +45,53 @@ def _recorder_live(path):
             "or_breakout": stat("or_breakout_ret"), "open_fade": stat("open_fade_ret")}
 
 
+GATE_NOW = "dsr_pbo_holdout"   # lab.py GATE_HOLDOUT: the survey's gate since SLAB-001 (ruled 2026-10-31)
+
+
+def strategies_view(survey, kb_rows):
+    """The Strategy Lab survey as the Terminal shows it (SLAB-001 display follow-up, audit 12-29). Display only.
+
+    reports/data.json is one survey run (2026-07-07 today) and its `verdict` is the Deflated Sharpe + PBO label ONLY.
+    knowledge_base.csv records, per run and family, which gate judged the row (`gate`) and the label after every gate
+    (`survey_verdict`). Each result keeps every field it had and gains:
+      verdict_dsr_pbo  the run's own `verdict` (DSR >= 0.95 and PBO < 0.5), unchanged
+      gate, survey_verdict, holdout   as knowledge_base.csv recorded them for this run and family ('' if absent)
+      verdict_now      the label under the lab's current gate (dsr_pbo + the holdout, SLAB-001):
+                       - row judged by that gate: its recorded survey_verdict;
+                       - row judged before it: the holdout was never applied, so 'survives' cannot stand - a missing
+                         out-of-sample result fails the gate closed (lab.py) - and shows as 'suspect'; 'suspect' and
+                         'OVERFIT' stand (one more gate cannot raise a label). The 2026-10-31 replay of the holdout on
+                         the July slice failed all three July survivors (README), the same answer.
+      verdict_now_why  one line saying which of those applied
+    Nothing recorded is read back into or rewritten in knowledge_base.csv or data.json (BENCH-002)."""
+    survey = dict(survey or {})
+    run = str(survey.get("built", ""))[:10]
+    # this run's rows only: another run's row says nothing about this run's numbers
+    kb = {k["family"]: k for k in kb_rows or [] if k.get("family") and (k.get("run_date") or "") == run}
+    out = []
+    for r in survey.get("results") or []:
+        r = dict(r)
+        k = kb.get(r.get("family"), {})
+        dsr_pbo = (r.get("verdict") or "").split(":")[0].strip()
+        gate = (k.get("gate") or "").strip()
+        recorded = (k.get("survey_verdict") or "").strip()
+        r.update(verdict_dsr_pbo=dsr_pbo, gate=gate, survey_verdict=recorded, holdout=(k.get("holdout") or "").strip())
+        if gate == GATE_NOW and recorded:
+            r["verdict_now"] = recorded
+            r["verdict_now_why"] = f"judged by the current gate ({GATE_NOW}); holdout {r['holdout'] or '?'}"
+        elif dsr_pbo == "survives":
+            r["verdict_now"] = "suspect"
+            r["verdict_now_why"] = (f"passed Deflated Sharpe + PBO only (gate {gate or 'not recorded'}); the holdout gate (SLAB-001) "
+                                    f"was not applied to this run, so it fails closed - the 2026-10-31 replay failed it too (README)")
+        else:
+            r["verdict_now"] = dsr_pbo or "?"
+            r["verdict_now_why"] = f"already {dsr_pbo or '?'} on Deflated Sharpe + PBO; the holdout gate cannot raise it"
+        out.append(r)
+    survey["results"] = out
+    survey["gate_now"] = GATE_NOW
+    return survey
+
+
 def _latest_md(briefs_dir, kind="morning"):
     """Newest brief file. kind: 'morning' (plain YYYY-MM-DD.md), 'earnings'
     (earnings-*.md), or 'coach' (coach-*.md)."""
@@ -72,7 +119,8 @@ def main():
         },
         "returns": load(os.path.join(LAB, "reports", "returns_matrix.json")),
         "daytype": load(os.path.join(LAB, "reports", "universe_daytype.json")),
-        "strategies": load(os.path.join(LAB, "reports", "data.json")),
+        "strategies": strategies_view(load(os.path.join(LAB, "reports", "data.json")),
+                                      _csv(os.path.join(LAB, "knowledge_base.csv"))),   # SLAB-001: verdict_now
         "intraday_study": load(os.path.join(LAB, "reports", "intraday_study.json")),
         "intraday_discover": load(os.path.join(LAB, "reports", "intraday_discover.json")),
         "earnings": load(os.path.join(LAB, "reports", "earnings_radar.json")),

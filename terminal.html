@@ -448,7 +448,7 @@ tr:hover td{background:var(--hover);}
   <table><thead><tr>
     <th>Family</th><th>Configs</th><th>Sharpe (IS)</th><th>Deflated Sharpe</th>
     <th>PBO</th><th>OOS Sharpe</th><th>Verdict</th></tr></thead><tbody id="srows"></tbody></table>
-  <div class="legend">A strategy is only real if it clears <b>both</b> gates: Deflated Sharpe ≥ 0.95 (significant after counting configs tried) and OOS Sharpe that survives the untouched holdout. The day-of-week row is a noise control that should be rejected. Full report: <a href="index.html">Strategy Lab</a>.</div>
+  <div class="legend"><b>Verdict</b> is the survey's label under the gate the lab applies today (SLAB-001, ruled 2026-10-31): <i>survives</i> needs all three of Deflated Sharpe ≥ 0.95 (significant after counting the configs tried), PBO &lt; 0.5, and a pass on the holdout gate (the in-sample winner's excess return over its own universe on the untouched last 30% of history above twice its standard error). These numbers are the 2026-07-07 run, which was judged on Deflated Sharpe and PBO only, so its holdout gate was never applied: a family that passed only those two shows <i>suspect</i> here (a missing holdout fails closed), with its DSR+PBO label beside it. The 2026-10-31 replay of the holdout on the July slice failed all three of those families (README). OOS Sharpe is shown for context; it is not a gate. The day-of-week row is a noise control that should be rejected. Full report: <a href="index.html">Strategy Lab</a>.</div>
 </div>
 
 <footer id="foot"></footer>
@@ -926,11 +926,14 @@ function earnings(){
 function strategies(){
   const S=H.strategies||{};
   document.getElementById('sbench').innerHTML=
-    `Window <b>${S.window||'—'}</b> · SPY buy&hold Sharpe <b>${S.spy_buyhold_sharpe??'—'}</b> (the bar to beat) · cost ${S.cost_bps||'—'} bps.`;
-  document.getElementById('srows').innerHTML=(S.results||[]).map(r=>
-    `<tr><td class="tick">${r.family}</td><td>${r.n_configs}</td><td>${f2(r.best_sharpe_annual)}</td>
+    `Survey run <b>${(S.built||'—').slice(0,10)}</b> · window <b>${S.window||'—'}</b> · SPY buy&hold Sharpe <b>${S.spy_buyhold_sharpe??'—'}</b> (full window; context, not a bar - SLAB-001) · cost ${S.cost_bps||'—'} bps.`;
+  // SLAB-001 (audit 12-29): show the label under the lab's current gate (build_hub.py strategies_view -> verdict_now), not the
+  // run's DSR+PBO-only `verdict`; the DSR+PBO label stays visible beside it whenever the two differ.
+  document.getElementById('srows').innerHTML=(S.results||[]).map(r=>{
+    const v=r.verdict_now||r.verdict, v0=r.verdict_dsr_pbo||r.verdict;
+    return `<tr><td class="tick">${r.family}</td><td>${r.n_configs}</td><td>${f2(r.best_sharpe_annual)}</td>
      <td>${f2(r.deflated_sharpe)}</td><td>${f2(r.pbo)}</td><td>${f2(r.oos_sharpe)}</td>
-     <td><span class="c v-${r.verdict}">${r.verdict}</span></td></tr>`).join('');
+     <td title="${(r.verdict_now_why||'').replace(/"/g,'&quot;')}"><span class="c v-${v}">${v}</span>${v!==v0?`<span class="note">DSR+PBO: ${v0}</span>`:''}</td></tr>`;}).join('');
 }
 
 // ---- INTRADAY ----
@@ -1248,15 +1251,15 @@ async function openTicker(T,anchor){
         <div class="tksub" style="margin-top:11px">insider activity (edgar feed)</div>
         <div id="tkins" class="none">checking the live feed…</div></div>
       <div class="tkcard"><h4>The lab — every test on record</h4>
-        <div class="tksub">strategy families (15y, deflation + PBO gate)</div>
-        ${(H.strategies?.results||[]).map(s=>`<div class="labrow" style="cursor:pointer" title="${(s.verdict_full||'').replace(/"/g,'&quot;')} — click for the Strategies tab" onclick="goTab('strategies');event.stopPropagation()"><span>${s.family}</span><span class="badge v-${(s.verdict||'').split(':')[0].replace(' ','')}">${(s.verdict||'?').split(':')[0]}</span></div>`).join('')}
+        <div class="tksub">strategy families (15y; deflation + PBO + holdout gate, SLAB-001)</div>
+        ${(H.strategies?.results||[]).map(s=>{const v=s.verdict_now||(s.verdict||'?').split(':')[0];return `<div class="labrow" style="cursor:pointer" title="${(s.verdict_now_why||s.verdict_full||'').replace(/"/g,'&quot;')} — click for the Strategies tab" onclick="goTab('strategies');event.stopPropagation()"><span>${s.family}</span><span class="badge v-${v.replace(' ','')}">${v}</span></div>`;}).join('')}
         <div class="tksub">intraday strategies (realistic entries, net)</div>
         ${(H.intraday_discover?.strategies||[]).map(s=>`<div class="labrow" style="cursor:pointer" title="${s.trades} trades, hit ${s.hit_pct}%, t=${s.tstat} — click for the Intraday tab" onclick="goTab('intraday');event.stopPropagation()"><span>${s.strategy}</span><b class="${s.avg_pct>=0?'pos':'neg'}">${s.avg_pct>=0?'+':''}${s.avg_pct}%/trade · ${s.read}</b></div>`).join('')}
-        <div class="none" style="margin-top:9px;line-height:1.6">Survivors are long-only beta-timing flattered by a bull tape + survivorship bias — not market-neutral edge. New ideas require a REGISTRY.md sign-off; the Saturday sentinel re-validates every frozen verdict weekly.</div>
+        <div class="none" style="margin-top:9px;line-height:1.6">The three that passed deflation + PBO (all failed the holdout, SLAB-001) are long-only beta-timing flattered by a bull tape + survivorship bias — not market-neutral edge. New ideas require a REGISTRY.md sign-off; the Saturday sentinel re-validates every frozen verdict weekly.</div>
       </div>
     </div>
     <div class="read" id="tkread">assembling the house read…</div>
-    <div class="hon">A read, not a signal — every strategy family this account has tested failed the deflation + PBO gate (Strategies tab). This panel aggregates honest data; it does not recommend trades.</div>
+    <div class="hon">A read, not a signal — every strategy family this account has tested failed the survey's gates - deflation, PBO and the holdout (SLAB-001; Strategies tab). This panel aggregates honest data; it does not recommend trades.</div>
   </div></td>`;
   tr.after(exp);
   tr.classList.add('tkon');
