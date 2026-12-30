@@ -187,7 +187,7 @@ fi
 
 # EARN-015 (2026-11-05): earnings-plan passes after the open. Every other weekday run of
 # check_plans.py is before or 3 minutes after the bell (this body ~06:08, NARASIMHA 06:00, the
-# morning agent 06:33), and since EARN-015 a plan whose session is still forming waits instead of
+# morning agent 06:04 since MORN-011, 2026-12-31; was 06:33), and since EARN-015 a plan whose session is still forming waits instead of
 # expiring or triggering on an unconfirmed open. From 06:50 PT this pass re-runs on every launchd
 # trigger while check_plans exits nonzero (3 = a plan still waits on a forming bar or a failed
 # read; 2 = stale radar), and stamps the day once a pass decides every plan. The session settles
