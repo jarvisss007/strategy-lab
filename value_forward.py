@@ -28,6 +28,7 @@ quarter, it forms late and says so.
 Files: reports/value_book.csv (the record), reports/value_state.json (marks for pages).
 Run:  /opt/anaconda3/bin/python value_forward.py            # mark; form if a quarter-end is due
       /opt/anaconda3/bin/python value_forward.py --dry      # show today's candidates, write nothing
+      /opt/anaconda3/bin/python value_forward.py --asof YYYY-MM-DD   # SCHED-039: run AS OF a weekly slot's date (the retry)
 """
 import csv, io, json, os, re, sys, datetime as dt
 import warnings; warnings.filterwarnings("ignore")
@@ -171,14 +172,28 @@ def load_state():
         return {}
 
 
+def asof_arg(argv=None):
+    """SCHED-039 (Anupam 2026-12-29, "All recommended", item 38 (a)): a weekly job that fails its one slot retries once the next day,
+    and any row it writes keeps its own SLOT's date (the PACK-018 lesson). ~/bin/value-forward.sh passes `--asof <slot date>` on
+    the retry; this run then reads prices only through that date, so a fill or exit is dated and priced at the slot's last settled
+    close - what the on-time run would have written - never the retry day's. Absent (every on-time run): None, nothing changes."""
+    a = sys.argv if argv is None else argv
+    if "--asof" not in a:
+        return None
+    return dt.date.fromisoformat(a[a.index("--asof") + 1])
+
+
 def main(today=None):
     dry = "--dry" in sys.argv
-    today = today or dt.date.today()
+    asof = asof_arg()                                   # SCHED-039: None on every on-time run
+    today = today or asof or dt.date.today()
     import yfinance as yf
     panel = load_panel()
     names = sorted(panel)
     px, _missing = download_closes(yf, names + ["SPY"], label="value_forward")   # threads off + one retry + BROKEN line (AUDIT_2026-10-26 jobs 5)
     px.index = px.index.tz_localize(None)
+    if asof is not None:                                # SCHED-039: the retry reads nothing after its slot's date
+        px = px[px.index <= pd.Timestamp(asof)]
     mraw = px.resample("ME").last()
     # AUDIT-013 5c / VAL-002: NO forward fill. The last settled day is the last day SPY has a bar; a name's fill or exit price is its own close ON that day, and a name with
     # no bar that day (NaN) is deferred below. `last_valid` (each name's own last print, with its date) is for the page marks only, where it is labelled with that date.
