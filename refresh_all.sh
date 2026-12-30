@@ -41,6 +41,12 @@
 # them here would expand to an empty command and an empty redirect target — a silent
 # no-op, which is precisely the failure mode this hoist exists to end. Same shape as the
 # defect being fixed: a line placed above the thing it depends on.
+# PACK-013 (applied here by audit 12-29): launchd's soft open-file limit is 256 (`launchctl limit maxfiles`) and every
+# child below inherits it. positions_data.py's threaded yfinance top-up (MARK-001) used it up and then died opening
+# arena_state.json - "[Errno 24] Too many open files" - 517 times in December, 11 on 12-29, leaving positions.js stale.
+# chart-pack.sh:29 and pattern-desk.sh:29 fixed the same limit the same way. Raised once, here, before any child runs;
+# loud if refused. Literal log path for the reason given above ($LOG is not defined yet).
+ulimit -n 4096 2>/dev/null || echo "-- WARN (PACK-013): could not raise the open-file limit; running at $(ulimit -n)" >> /Users/anupampatil/strategy-lab/refresh.log
 # cloud-integrate (2026-09-04 rewrite): GitHub Actions writes to these repos while the Mac sleeps.
 # Integrate by FAST-FORWARD ONLY, on a clean tree only. Never rebase in automation — an aborted rebase
 # threw stock-radar's branch pointer back a day on 2026-09-04. Diverged = log LOUD, leave for a hand.
