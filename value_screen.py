@@ -24,11 +24,20 @@ sys.path.insert(0, HERE)
 from value_forward import load_panel, ratios_and_f, quarter_ends, download_closes
 from family9_gate import fscore
 
+def no_prices(px):
+    """True when a download holds no usable close at all: no frame, no rows/columns, or every cell NaN."""
+    return px is None or px.empty or not px.notna().to_numpy().any()
+
+
 def main():
     import yfinance as yf
     panel = load_panel()
     names = sorted(panel)
     px, _missing = download_closes(yf, names, label="value_screen")   # threads off + one retry + BROKEN line (AUDIT_2026-10-26 jobs 5)
+    if no_prices(px):   # audit 12-29: an empty download used to die here with a traceback (RangeIndex has no tz_localize)
+        print(f"BROKEN: value_screen: no data - the price download came back empty for all {len(names)} names; "
+              "reports/value_screen.json and value.html are left as they were (nothing written)")
+        return 1
     px.index = px.index.tz_localize(None)
     mraw = px.resample("ME").last()
     today = dt.date.today()
@@ -100,4 +109,4 @@ th,td{{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}}th
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
