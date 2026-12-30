@@ -132,6 +132,9 @@ fi
 /opt/anaconda3/bin/python /Users/anupampatil/command-center/gen_tracks_page.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
 # 0DTE-PAGE-001 (2026-12-29): the 0DTE Lab page rebuilt every cycle with the tracks page, so the morning filing shows the same morning.
 /opt/anaconda3/bin/python /Users/anupampatil/command-center/gen_zero_dte_page.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
+# spy_trades.html rebuilt every cycle too (firm audit 2026-12-29, zdte L4): it only rebuilt at the 14:50 views-rebuild,
+# so an alert-book retry that lands after 14:50 (12-29: 15:20) showed a session late until the next day. Display-only, writes only spy_trades.html.
+/opt/anaconda3/bin/python /Users/anupampatil/command-center/gen_spy_trades_page.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
 # EV shadow scans (built 2026-08-31, Anupam: "build all"): freeze today's cohorts, score
 # matured ones, refresh the EV-6 split. Self-deduping per day; computed books only.
 /opt/anaconda3/bin/python /Users/anupampatil/stock-radar/evolution_scans.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
