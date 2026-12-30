@@ -124,6 +124,8 @@ fi
 # 13:45 scorer, so on Monday morning it still claimed "first registration fires
 # Monday" — a live book wearing Saturday's page.
 /opt/anaconda3/bin/python /Users/anupampatil/command-center/gen_tracks_page.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
+# 0DTE-PAGE-001 (2026-12-29): the 0DTE Lab page rebuilt every cycle with the tracks page, so the morning filing shows the same morning.
+/opt/anaconda3/bin/python /Users/anupampatil/command-center/gen_zero_dte_page.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
 # EV shadow scans (built 2026-08-31, Anupam: "build all"): freeze today's cohorts, score
 # matured ones, refresh the EV-6 split. Self-deduping per day; computed books only.
 /opt/anaconda3/bin/python /Users/anupampatil/stock-radar/evolution_scans.py >> /Users/anupampatil/strategy-lab/refresh.log 2>&1
