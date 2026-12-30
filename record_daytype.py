@@ -21,17 +21,50 @@ THE GAP IS RECORDED, NOT BACKFILLED. The 15m bars for 2026-09-28..10-08 are stil
 the 743 logged name-days still inside the window reproduces 112 of them exactly (15%) - the live run at 13:15 PT reads a last bar that is still forming (AMD
 2026-08-04 logged close 518.58, replayed 526.00; INFQ 2026-09-25 logged 14.51, replayed 14.52). Rows written now would be a different instrument from the rows
 already in the file, so the nine sessions are listed in daytype_gaps.csv instead (one row per lost session, with the reason).
+DAYTYPE-002 (ruled by Anupam 2026-12-29, "All recommended", item 34): a row recorded on a HALF DAY carries `mark` = half-day. Yahoo's 15m tape can stop short of a
+13:00 ET close, so on such a day the logged close is often not the official one (11-27 and 12-24: about a third of the names were off by more than 0.25%). The mark
+changes no figure; every other row's mark is blank. The column is last, and the 303 rows already logged for 2026-11-27 and 2026-12-24 are not touched: they are listed
+in daytype_gaps.csv. The half days are EARLY_CLOSES in stock-radar/sessions.py, the estate's one calendar.
 Flags: --dry-run  fetch and print what WOULD be recorded (names, date, regime counts); write nothing."""
-import csv, json, os, sys, time, urllib.request, datetime as dt
+import csv, importlib.util, json, os, sys, time, urllib.request, datetime as dt
 from collections import defaultdict
 import numpy as np
 import intraday_discover as ID
+from atomicio import atomic_write_text
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0"}
 LOG = os.path.join(BASE, "daytype_log.csv")
 COLS = ["date", "ticker", "open", "close", "net_pct", "path_pct", "eff", "regime",
-        "swing_count", "or_breakout_ret", "open_fade_ret", "first_hour_dir", "closed_dir"]
+        "swing_count", "or_breakout_ret", "open_fade_ret", "first_hour_dir", "closed_dir", "mark"]
+SESSIONS = os.path.join(os.path.expanduser("~"), "stock-radar", "sessions.py")
+HALF_DAY = "half-day"
+UNREAD = "calendar-unread"            # the calendar could not be read: never a blank that would claim a full session
+
+
+def day_mark(date):
+    """DAYTYPE-002: 'half-day' when the calendar lists `date` as an early close, else ''."""
+    try:
+        sp = importlib.util.spec_from_file_location("_rd_sessions", SESSIONS)
+        S = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(S)
+        return HALF_DAY if date in S.EARLY_CLOSES else ""
+    except Exception as e:
+        print(f"WARNING: {SESSIONS} could not be read ({type(e).__name__}: {e}); the rows for {date} are marked {UNREAD}")
+        return UNREAD
+
+
+def add_mark_column():
+    """The one header change (DAYTYPE-002): `mark` is appended to the log's header line. Every recorded row keeps its bytes;
+    a row written before the column simply has no value for it. Does nothing once the header carries it."""
+    with open(LOG, newline="") as f:
+        head, rest = f.readline(), f.read()
+    names = head.rstrip("\r\n")
+    if names == ",".join(COLS):
+        return
+    if names != ",".join(COLS[:-1]):
+        raise SystemExit(f"REFUSED: unexpected header in {LOG}: {names!r}; nothing written")
+    atomic_write_text(LOG, names + ",mark" + head[len(names):] + rest)
 
 
 def _universe_rows():
@@ -141,14 +174,19 @@ def main(argv=None):
     if already_logged(logdate):
         print(f"{logdate} already recorded ({len(rows)} names would duplicate) — skipping")
         return
+    mark = day_mark(logdate)
+    for r in rows:
+        r["mark"] = mark if r["date"] == logdate else day_mark(r["date"])
     new = not os.path.exists(LOG)
+    if not new:
+        add_mark_column()
     with open(LOG, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
         if new:
             w.writeheader()
         w.writerows(rows)
     total = sum(1 for _ in open(LOG)) - 1
-    print(f"recorded {len(rows)} names for {logdate}. daytype_log.csv now has {total} rows.{miss}")
+    print(f"recorded {len(rows)} names for {logdate}. daytype_log.csv now has {total} rows.{miss}" + (f" Marked {mark}." if mark else ""))
 
 
 if __name__ == "__main__":
