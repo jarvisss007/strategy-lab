@@ -2,7 +2,7 @@
 
 Tape: **calm-down** · session 2026-12-30 · 12 agents · opened 1, closed 1 this session · 18 open · 5781 forward closes all-time
 
-> **This lab is 69% of the desk's scored record (5781 of 8348 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
+> **This lab is 69% of the desk's scored record (5781 of 8358 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
 **Drain (ARENA-003).** 0 of 18 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 1 closed this session, 5781 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
 
