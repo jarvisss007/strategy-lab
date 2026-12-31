@@ -8,7 +8,7 @@
    "entry_date": "2026-12-17",
    "entry_t": 20804,
    "entry_px": 219.71,
-   "mtm": 0.04092,
+   "mtm": 0.03569,
    "days_left": 1,
    "regime": "storm-down"
   },
@@ -20,7 +20,7 @@
    "entry_date": "2026-12-18",
    "entry_t": 20805,
    "entry_px": 487.45,
-   "mtm": 0.0474,
+   "mtm": 0.05282,
    "days_left": 2,
    "regime": "calm-down"
   },
@@ -32,7 +32,7 @@
    "entry_date": "2026-12-18",
    "entry_t": 20805,
    "entry_px": 130.97,
-   "mtm": 0.02503,
+   "mtm": 0.0235,
    "days_left": 2,
    "regime": "calm-down"
   },
@@ -44,7 +44,7 @@
    "entry_date": "2026-12-22",
    "entry_t": 20809,
    "entry_px": 348.6,
-   "mtm": 0.02499,
+   "mtm": 0.02431,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -56,7 +56,7 @@
    "entry_date": "2026-12-22",
    "entry_t": 20809,
    "entry_px": 206.94,
-   "mtm": -0.01432,
+   "mtm": -0.00848,
    "days_left": 4,
    "regime": "calm-down"
   },
@@ -68,7 +68,7 @@
    "entry_date": "2026-12-23",
    "entry_t": 20810,
    "entry_px": 440.47,
-   "mtm": -0.01351,
+   "mtm": -0.01651,
    "days_left": 5,
    "regime": "calm-down"
   },
@@ -80,7 +80,7 @@
    "entry_date": "2026-12-24",
    "entry_t": 20811,
    "entry_px": 179.99,
-   "mtm": -0.05523,
+   "mtm": -0.04578,
    "days_left": 6,
    "regime": "calm-up"
   },
@@ -92,7 +92,7 @@
    "entry_date": "2026-12-24",
    "entry_t": 20811,
    "entry_px": 234.54,
-   "mtm": 0.02102,
+   "mtm": 0.02593,
    "days_left": 1,
    "regime": "calm-up"
   },
@@ -104,7 +104,7 @@
    "entry_date": "2026-12-28",
    "entry_t": 20815,
    "entry_px": 64.6,
-   "mtm": -0.04627,
+   "mtm": -0.03698,
    "days_left": 7,
    "regime": "calm-up"
   },
@@ -116,7 +116,7 @@
    "entry_date": "2026-12-28",
    "entry_t": 20815,
    "entry_px": 73.83,
-   "mtm": -0.04968,
+   "mtm": -0.05442,
    "days_left": 7,
    "regime": "calm-up"
   },
@@ -128,7 +128,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 507.71,
-   "mtm": -0.00952,
+   "mtm": -0.01472,
    "days_left": 3,
    "regime": "calm-down"
   },
@@ -140,7 +140,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 242.5,
-   "mtm": 0.0147,
+   "mtm": 0.02468,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -152,7 +152,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 242.5,
-   "mtm": -0.0187,
+   "mtm": -0.02868,
    "days_left": 3,
    "regime": "calm-down"
   },
@@ -164,7 +164,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 712.35,
-   "mtm": -0.0443,
+   "mtm": -0.04737,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -176,7 +176,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 99.93,
-   "mtm": -0.02962,
+   "mtm": -0.02782,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -188,7 +188,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 51.45,
-   "mtm": -0.01619,
+   "mtm": -0.00803,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -200,7 +200,7 @@
    "entry_date": "2026-12-29",
    "entry_t": 20816,
    "entry_px": 107.32,
-   "mtm": -0.02408,
+   "mtm": -0.02781,
    "days_left": 8,
    "regime": "calm-down"
   },
@@ -212,8 +212,20 @@
    "entry_date": "2026-12-30",
    "entry_t": 20817,
    "entry_px": 212.92,
-   "mtm": -0.01971,
+   "mtm": -0.01318,
    "days_left": 9,
+   "regime": "calm-down"
+  },
+  {
+   "strategy": "DEEP_DIP",
+   "ticker": "DECK",
+   "side": 1,
+   "hold": 10,
+   "entry_date": "2026-12-31",
+   "entry_t": 20818,
+   "entry_px": 72.55,
+   "mtm": 0.0,
+   "days_left": 10,
    "regime": "calm-down"
   }
  ]
