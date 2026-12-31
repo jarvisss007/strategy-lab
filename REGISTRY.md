@@ -387,3 +387,8 @@ list; RSI2_DIP retired there on the day (66 entry days, -37.4 bps per entry day)
 2026-12-10 (ARENA-020, "Fixed looks: 60, 120, 180"): retirement is judged at fixed looks - the first run at 60 entry
 days, then 120, 180, ... - retired if below zero at a look, not re-judged between looks. A family kept at a look is
 recorded under "looks" in reports/arena_retired.json; kept is not a pass. Applies to both arenas.
+
+2026-12-31 (ARENA-023, a repair, not a new rule): a due forward row closes at the bar it fell due on (date, price and SPY
+benchmark), as the replay always has. It used to close at the newest bar, so a row whose due bar had no closing pass ran past
+its registered hold (170 of 5,781 closed rows, 1 to 5 sessions late). Forward only; no recorded row is changed (BENCH-002).
+Read by the prereg-reviewer first: "LAND WITH NAMED CHANGES", all made.

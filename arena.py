@@ -200,6 +200,14 @@ def signals_at(c, i, storm):
     return out
 
 
+def due_day(days, entry_t, hold):
+    """ARENA-023 (the IND-014 rule): the bar a position falls due on - the `hold`-th bar after its entry - or None while it
+    is not due. The exit is dated and priced THERE. Closing at the newest bar held every row due on a skipped session
+    (no run) past its registered hold."""
+    after = [d for d in days if d > entry_t]
+    return after[hold - 1] if len(after) >= hold else None
+
+
 def net_ret(entry, exit_, side):
     return side * (exit_ / entry - 1) - 2 * COST
 
@@ -578,7 +586,7 @@ def main():
         now_pt = _dt.datetime.now()
     intraday = now_pt.weekday() < 5 and (6, 30) <= (now_pt.hour, now_pt.minute) < (13, 5)
 
-    closed_now, still_open = [], []
+    closed_now, still_open, late_closes = [], [], 0
     for p in state["open"]:
         tk = p["ticker"]
         days = sorted(px.get(tk, {}))
@@ -586,10 +594,12 @@ def main():
             still_open.append(p); continue
         elapsed = sum(1 for d in days if d > p["entry_t"])
         cur = px[tk][days[-1]]
-        if elapsed >= p["hold"] and not intraday:
-            nr = net_ret(p["entry_px"], cur, p["side"])
-            sp = spy_ret(p["entry_t"], days[-1])
-            closed_now.append({**p, "exit_date": d2iso(days[-1]), "exit_px": cur,
+        due = due_day(days, p["entry_t"], p["hold"])      # ARENA-023: the bar it fell due on, not the newest one
+        if due is not None and not intraday:
+            nr = net_ret(p["entry_px"], px[tk][due], p["side"])
+            sp = spy_ret(p["entry_t"], due)
+            late_closes += due != days[-1]
+            closed_now.append({**p, "exit_date": d2iso(due), "exit_px": px[tk][due],
                                "net": round(nr, 5),
                                "excess": round(nr - sp, 5) if sp is not None else "",
                                "regime": p.get("regime", "unknown")})
@@ -597,6 +607,9 @@ def main():
             p["mtm"] = round(p["side"] * (cur / p["entry_px"] - 1) - 2 * COST, 5)
             p["days_left"] = p["hold"] - elapsed
             still_open.append(p)
+
+    if late_closes:
+        print(f"arena: {late_closes} row(s) closed at their due bar, before the newest bar (no closing pass ran on the due bar; ARENA-023)")
 
     held = {(p["strategy"], p["ticker"]) for p in still_open}
     count = {k: sum(1 for p in still_open if p["strategy"] == k) for k in STRATS}
@@ -853,6 +866,7 @@ def main():
     tempo = {"session": last_session,
              "opened_today": sum(len(v) for v in opened_today_by.values()),
              "closed_today": sum(len(v) for v in closed_today_by.values()),
+             "closed_at_earlier_due_bar": late_closes,      # ARENA-023: closed by this run, dated before this session, so not in closed_today
              "open_total": len(still_open),
              "closed_total": len(fwd_trades),
              "agents": len(STRATS)}
@@ -905,6 +919,8 @@ def main():
                 f"`days_left <= 0`; {len(_past)} of those are PAST due (negative). "
                 f"{tempo['closed_today']} closed this session, {tempo['closed_total']} "
                 f"all-time. ")
+        if late_closes:
+            f.write(f"{late_closes} more closed on this run at an earlier due bar (ARENA-023). ")
         if _oldest:
             f.write(f"Oldest due row: {_oldest['strategy']} {_oldest['ticker']}, entered "
                     f"{_oldest['entry_date']}, hold {_oldest['hold']}, days_left "
