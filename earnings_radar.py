@@ -11,7 +11,7 @@ universe. Three parts:
   2. PEER SPILLOVER: each name's top-5 return-correlated peers, and how those
      peers historically move on the name's event days — "what correlated stocks
      get affected."
-  3. UPCOMING CALENDAR: next 14 days of earnings (Nasdaq free API) filtered to
+  3. UPCOMING CALENDAR: next 14 days of earnings (TradingView, confirmed against Yahoo; EARN-020) filtered to
      the universe, joined with each name's base rates -> a pre-earnings sheet.
 
 Output: reports/earnings_radar.json + printed pre-earnings notes.
@@ -29,16 +29,16 @@ except Exception:
     _SESS = None
 def _is_session(d):
     return _SESS.is_session(d) if _SESS else d.weekday() < 5
-import json, os, urllib.request
+import json, os, sys
 import time as _time   # PP-005: retry backoff
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept": "application/json, text/plain, */*",
-      "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
 GAP, VOLX = 0.04, 2.0
+SPAN = 35      # calendar days of TradingView read to fill a 14-day window (EARN-020)
 
 
 def load():
@@ -103,45 +103,61 @@ def event_study(o, c, v):
     return out
 
 
-def upcoming(days=14):
-    """The coming sessions' reporters from the Nasdaq calendar, one request per session.
+def upcoming(uni, days=14, between=None, yahoo=None, now=None):
+    """(confirmed, unconfirmed, count, status, sessions read, sessions not fully read) for the coming sessions' reporters.
 
-    PP-005 (2026-09-13): the 12:15 PT build that day read 6 of 10 sessions and still wrote calendar_status "ok", so the
-    preprint registrar took "0 reporters in window" for a quiet week while COST (2026-09-24) sat inside the window. A
-    failed session is now retried twice, and the status says what was read: ok only when every session was read,
-    partial when some failed (their dates are listed), failed when none were."""
-    cal, ok, failed = [], 0, []
-    today = dt.date.today()
-    for k in range(days):
-        d = today + dt.timedelta(days=k)
-        if not _is_session(d):
-            continue
-        url = f"https://api.nasdaq.com/api/calendar/earnings?date={d}"
-        for attempt in range(3):
-            try:
-                j = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15))
-                for r in (j.get("data") or {}).get("rows") or []:
-                    cal.append({"date": str(d), "ticker": r.get("symbol"), "when": r.get("time", "")})
-                ok += 1
-                break
-            except Exception:
-                if attempt < 2:
-                    _time.sleep(3 * (attempt + 1))
-        else:
-            failed.append(str(d))
-    status = "failed" if ok == 0 else ("partial" if failed else "ok")
-    return cal, status, ok, failed
+    EARN-020 (ruled by Anupam 2026-12-31): TradingView's calendar (stock-radar/tv_calendar.py) replaces Nasdaq's, which stopped
+    answering on 2026-12-17, under the memory desk's rule: a name in `uni` is `confirmed` only where Yahoo and TradingView give the
+    same day, a report time is stated and both imply the same reaction day. Any other is listed in `unconfirmed` with the reason and
+    Yahoo's day (`yahoo_date`). TradingView is read SPAN days ahead, past the window, so a name only Yahoo dates inside it is caught too;
+    a name TradingView does not date within SPAN days is not seen at all.
+    PP-005 (2026-09-13) stands: ok only when every session was read, partial when a name on some session could not be checked
+    (those dates are listed), failed when the calendar did not answer (three tries). An unconfirmed date is an answer, not a failure; an
+    EMPTY Yahoo reply is a failure, because yfinance swallows HTTP errors and returns nothing."""
+    sys.path.insert(0, os.path.join(os.path.expanduser("~"), "stock-radar"))
+    import options_memory as M
+    import tv_calendar as T
+    now = now or dt.datetime.now(T.NY)
+    today = now.date()
+    sess = [str(today + dt.timedelta(days=k)) for k in range(days) if _is_session(today + dt.timedelta(days=k))]
+    for attempt in range(3):
+        try:
+            cal = (between or T.between)(today, today + dt.timedelta(days=SPAN - 1))
+            break
+        except Exception as e:
+            print(f"earnings calendar: try {attempt + 1} of 3 failed ({type(e).__name__}: {e})")
+            if attempt < 2:
+                _time.sleep(3 * (attempt + 1))
+    else:
+        return [], [], 0, "failed", 0, sess
+
+    def check(r):
+        """(row, why not confirmed, could not be read)"""
+        try:
+            stamps, cdates = (yahoo or M._yahoo)(r["ticker"])
+        except Exception as e:
+            return r, [f"yahoo unavailable ({type(e).__name__})"], True
+        if not stamps or not cdates:
+            return r, ["yahoo unavailable (empty reply)"], True
+        y = next((x.date().isoformat() for x in stamps if x.date() >= today), None)
+        return dict(r, yahoo_date=y), T.agreement(r, stamps, cdates, now, M._reaction_day, M.reaction_from_time), False
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(check, [r for r in cal if r["ticker"] in uni]))
+    confirmed = [{k: r[k] for k in ("date", "ticker", "when")} for r, why, _ in got if not why and r["date"] in sess]
+    unconfirmed = [dict(r, why="; ".join(why)) for r, why, err in got if why and (err or {r["date"], r["yahoo_date"]} & set(sess))]
+    unread = sorted({r["date"] for r, _, err in got if err and r["date"] in sess})
+    return (confirmed, unconfirmed, sum(r["date"] in sess for r in cal), "partial" if any(err for *_, err in got) else "ok",
+            len(sess) - len(unread), unread)
+
 
 def main():
     o, c, v = load()
     study = event_study(o, c, v)
-    cal, cal_status, cal_ok, cal_failed = upcoming()
+    ours, unconfirmed, n_cal, cal_status, cal_ok, cal_failed = upcoming(set(c.columns))
     cal_err = len(cal_failed)
-    uni = set(c.columns)
-    ours = [r for r in cal if r["ticker"] in uni]
     out = {"built": dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"),
            "gap_threshold": GAP, "vol_threshold": VOLX,
-           "event_study": study, "upcoming_universe": ours, "upcoming_all_count": len(cal), "calendar_status": cal_status, "calendar_days_ok": cal_ok, "calendar_days_err": cal_err, "calendar_days_failed": cal_failed}
+           "event_study": study, "upcoming_universe": ours, "upcoming_unconfirmed": unconfirmed, "upcoming_all_count": n_cal, "calendar_status": cal_status, "calendar_days_ok": cal_ok, "calendar_days_err": cal_err, "calendar_days_failed": cal_failed}
     _rp = os.path.join(BASE, "reports", "earnings_radar.json")
     with open(_rp + ".tmp", "w") as _fh:   # write beside, then replace: the registrar never reads half a report
         json.dump(out, _fh, indent=1)
@@ -170,6 +186,10 @@ def main():
         print(line)
         if s.get("peers"):
             print(f"           peers: {', '.join(p for p,_ in s['peers'])}")
+    print(f"\n=== Report date not confirmed, so not a plan (EARN-020): {len(unconfirmed)} ===")
+    for r in unconfirmed:
+        print(f"  {r['ticker']:6s} tradingview {r['date']}, yahoo {r.get('yahoo_date') or 'no date'}: {r['why']}")
+    print(f"  Limit: a name TradingView does not date within {SPAN} days is not seen at all.")
     print("\nBase rates, not advice. The earnings agent turns these into falsifiable paper")
     print("calls in the shared ledger — scored later, comparable against analysts/StockTrak.")
 
