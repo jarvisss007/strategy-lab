@@ -4,7 +4,7 @@ Tape: **calm-down** · session 2026-12-31 · 12 agents · opened 1, closed 0 thi
 
 > **This lab is 69% of the desk's scored record (5781 of 8368 scored rows in the Calibration Observatory).** Any pooled desk statistic is therefore mostly a statement about the Arena, not about the desk. Read the other labs' standings on their own n.
 
-**Drain (ARENA-003).** 0 of 19 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 0 closed this session, 5781 all-time. No due rows on the book. This pass ran outside market hours, so every due row was eligible to close.
+**Drain (ARENA-003).** 0 of 19 open rows read `days_left <= 0`; 0 of those are PAST due (negative). 0 closed this session, 5781 all-time. No due rows on the book. Exits are suppressed during market hours by the fill-integrity gate, so a due row right now is waiting for the next non-intraday pass, not stuck.
 
 - Tape today: CALM-DOWN. Our pooled record in this weather — hot hands: BOLL_SNAP (+230), REVERSAL_3 (-83), RSI2_DIP (-92); cold hands: PULLBACK_50 (-256), DEEP_DIP (-296). (History, not prophecy.)
 - FRESH_HIGH and SHORT_EXT enter on the same bar 43% of the time — one trade, two directions. The pooled ledger says the long side wins that argument; the skeptic keeps paying for the lesson.
