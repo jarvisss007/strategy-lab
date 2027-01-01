@@ -1,11 +1,11 @@
 {
  "start": "2026-08-18",
- "last_run": "2026-12-31",
+ "last_run": "2027-01-01",
  "last_regime": "calm-down",
- "nav_base": 43.447,
+ "nav_base": 42.7921,
  "arms": {
   "REGIME_EXIT": {
-   "nav": 41.4866,
+   "nav": 41.3061,
    "weights": {
     "FRESH_HIGH|ANET|2026-12-17": 0.0,
     "FRESH_HIGH|PANW|2026-12-18": 0.0,
@@ -24,11 +24,12 @@
     "FRESH_HIGH|NMM|2026-12-29": 0.0,
     "FRESH_HIGH|VZ|2026-12-29": 0.0,
     "DEEP_DIP|CRUS|2026-12-29": 0.0,
-    "FRESH_HIGH|PLTR|2026-12-30": 1.0
+    "FRESH_HIGH|PLTR|2026-12-30": 1.0,
+    "DEEP_DIP|DECK|2026-12-31": 1.0
    }
   },
   "STOP_ONLY": {
-   "nav": 40.8727,
+   "nav": 40.2664,
    "weights": {
     "FRESH_HIGH|ANET|2026-12-17": 1.0,
     "FRESH_HIGH|PANW|2026-12-18": 1.0,
@@ -47,11 +48,12 @@
     "FRESH_HIGH|NMM|2026-12-29": 1.0,
     "FRESH_HIGH|VZ|2026-12-29": 1.0,
     "DEEP_DIP|CRUS|2026-12-29": 1.0,
-    "FRESH_HIGH|PLTR|2026-12-30": 1.0
+    "FRESH_HIGH|PLTR|2026-12-30": 1.0,
+    "DEEP_DIP|DECK|2026-12-31": 1.0
    }
   },
   "TAKE_PROFIT": {
-   "nav": 43.9408,
+   "nav": 43.2785,
    "weights": {
     "FRESH_HIGH|ANET|2026-12-17": 1.0,
     "FRESH_HIGH|PANW|2026-12-18": 1.0,
@@ -70,10 +72,11 @@
     "FRESH_HIGH|NMM|2026-12-29": 1.0,
     "FRESH_HIGH|VZ|2026-12-29": 1.0,
     "DEEP_DIP|CRUS|2026-12-29": 1.0,
-    "FRESH_HIGH|PLTR|2026-12-30": 1.0
+    "FRESH_HIGH|PLTR|2026-12-30": 1.0,
+    "DEEP_DIP|DECK|2026-12-31": 1.0
    }
   }
  },
- "last_session": "2026-12-30",
+ "last_session": "2026-12-31",
  "restated": "ROT-001 replay through 2026-09-09 (2026-09-10 repair of the re-compounded overlay book)"
 }
