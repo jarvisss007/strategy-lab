@@ -69,6 +69,16 @@ def is_void(row):
     return "void" in {t.strip().lower() for t in re.split(r"[,;|/\s]+", row.get("tags") or "") if t.strip()}
 
 
+# ARENA-024 (ruled by Anupam 2026-12-31, "All recommended"): the 170 rows that closed past their registered hold before ARENA-023
+# are KEPT and LABELLED - no re-date, no re-price, no void. The token sits in the row's `tags` list and is not `void`, so is_void()
+# and every statistic read the row exactly as before. The writer re-declares the strategy tag every run, so it must carry this one.
+ARENA024_LABEL = "ARENA-024-late-exit"
+
+
+def has_arena024_label(row):
+    return ARENA024_LABEL.lower() in {t.strip().lower() for t in re.split(r"[,;|/\s]+", row.get("tags") or "") if t.strip()}
+
+
 def close_voids(closed, by="arena.py"):
     """ARENA-012 / ARENA-014 (2026-11-05). A position voided while OPEN got its arena_voids.csv reason with a blank exit_date
     (/void-row, 11-04). When it closes the tag rides into the closed row (is_void), but that row keys to a different
@@ -710,6 +720,8 @@ def main():
         # property of the STRATEGY, so it is deterministic and carries no knowledge
         # of how the trade turned out.
         row["tags"] = STRATS.get(r.get("strategy"), {}).get("tags", "")
+        if has_arena024_label(r):      # the label rides with its row (see ARENA024_LABEL); nothing scored reads it
+            row["tags"] = f"{row['tags']},{ARENA024_LABEL}"
         if is_void(r):   # ARENA-010: the strategy tag is re-declared every run, a disposal is not - keep the `void` token
             row["tags"] = ",".join(t for t in (row["tags"], "void") if t)
         out_rows.append(row)
